@@ -9,9 +9,135 @@
     border-top: 1px solid var(--menu-border-color);
     color: var(--menu-font-color);
 }
+.PifeLLendario {
+    position: absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:260px;
+    padding:4px;
+    background: var(--menu-background);
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+}
+.GuitaSolo {
+    position: absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:270px;
+    padding:4px;
+    background: var(--menu-background);
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+}
+.cordas {
+    height:50px;
+    width:590px;
+    background-color: rgb(153, 103, 67);
+    border: 3px solid  rgb(120, 71, 37);
+    display:flex;
+}
+.spaceDivvv {
+   display: flex;
+   align-items: center; /* ← centraliza verticalmente */
+   justify-content: center;  /* horizontal */
+   padding-bottom: 10px;
+   background-color: rgb(26, 20, 148);
+   width: 590px;
+}
+.spaceDivv {
+   display: flex;
+   align-items: center; /* ← centraliza verticalmente */
+   justify-content: center;  /* horizontal */
+   padding-bottom: 10px;
+   background-color: rgb(53, 51, 51);
+   width: 590px;
+}
+.casasOff {
+    height:50px;
+    width:65px;
+    background-color: rgb(153, 103, 67);
+    border: 3px solid  rgb(120, 71, 37);
+}
+.casasOn {
+    height:50px;
+    width:65px;
+    background-color: rgb(249, 249, 249);
+    border: 3px solid  rgb(120, 71, 37);
+    
+}
+.Estudio {
+  position: absolute;
+  inset: 0;
+  width: 600px;
+  height: 384px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* 👈 empilha no bottom */
+  background: rgb(219, 205, 185);
+}
+.InventoryPife{
+    position: absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:120px;
+    width:430px;
+    padding:4px;
+    background: var(--menu-background);
+
+    display: flex;
+    flex-direction: column; /* mantém vertical */
+    align-items: center;    /* 👈 centraliza horizontalmente */
+}
+.Bateria {
+    position: absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:220px;
+    padding:4px;
+    background: var(--menu-background);
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+}
+
+
+.slot-caixa,
+.slot-bateria,
+.slot-violao {
+  position: relative; /* ⭐ referência do absolute */
+  width: 100%;
+}
+.slot-bateria {
+  height: 220px;
+}
+
+.slot-violao {
+  height: 130px;
+}
+.slot-caixa {
+  height: 34px;
+}
 
 
 .drum{
+    outline: none;
+    font-size:  small;
+    font-weight: 900;
+    color:#010101;
+    display: inline-block;
+    width:28px;
+    height:28px;
+    text-align: center;
+    margin-top: 10px;
+    margin-left: 10px;
+    margin:2.5px;
+    background-color: white;
+}
+
+.hole{
     outline: none;
     font-size:  small;
     font-weight: 900;
@@ -24,15 +150,32 @@
     margin-left: 10px;
     margin:2.5px;
     background-color: white;
+    border-radius: 50%;
 }
+.blowHole{
+    outline: none;
+    font-size:  small;
+    font-weight: 900;
+        color: white;
+    display: inline-block;
+    width:33px;
+    height:33px;
+    text-align: center;
+    margin-top: 10px;
+    margin-left: 10px;
+    margin:2.5px;
+    background-color: black;
+    border-radius: 50%;
+}
+
 
 
 
 .top{
     padding-top: 7px;
-    padding-left: 44px;
+    padding-left: 75px;
     height:60px;
-    width:376px;
+    width:420px;
     background-color: rgb(136, 136, 136);
     
 }
@@ -63,18 +206,75 @@
     height:35px;
     border: 3px solid  #404b69;
     background-color: rgb(84, 204, 213);
+}
+
+.pifeScreen{
+    margin-left: 20px;
+    margin-top: 5px;
+    margin-right: 20px;
+    width:120px;
+    height:30px;
+    border: 3px solid  #618b5e;
+       background-color: rgb(232, 187, 125);
+}
+
+.florScreen{
+
+    width:60px;
+    height:25px;
+    border: 3px solid  #618b5e;
+      background-color: rgb(84, 204, 213);
+    display: flex;              /* ativa alinhamento moderno */
+    align-items: center;        /* centraliza verticalmente */
+    justify-content: center;  
+
+}
+
+.flexHorizontally{
+
+  display: flex;              /* ativa alinhamento moderno */
+    align-items: center;        /* centraliza verticalmente */
+    justify-content: center;    /* centraliza horizontalmente */
     
 
 }
 
 .bottom{
     padding-top: 12px;
-    padding-left: 2px;
+    padding-left: 10px;
     height:60px;
-    width:376px;
+    width:420px;
     background-color: rgb(153, 103, 67);
     
 }
+
+.pife{
+    height:42px;
+    width:420px;
+    background-color: rgb(232, 187, 125);
+
+    display: flex;              /* ativa alinhamento moderno */
+    align-items: center;        /* centraliza verticalmente */
+    justify-content: center;    /* centraliza horizontalmente */
+    gap: 5px;                   /* espaço entre os furos */
+}
+.pifeLendario{
+    height:42px;
+    width:550px;
+    background-color: rgb(232, 187, 125);
+
+    display: flex;              /* ativa alinhamento moderno */
+    align-items: center;        /* centraliza verticalmente */
+    justify-content: center;    /* centraliza horizontalmente */
+    gap: 5px;                   /* espaço entre os furos */
+}
+
+.pifeSpace{
+     width:65px;
+     height: 20px;
+}
+
+
 
 .q{
     background-color: rgb(229, 63, 63);
@@ -120,8 +320,160 @@
     background-color: rgb(236, 216, 40);
 
 }
+.z{
+    background-color: rgb(246, 144, 19);
+
+}
+.x{
+    background-color: rgb(143, 85, 219);
+
+}
+.c{
+    background-color: rgb(44, 188, 75);
+
+}
+.v{
+    background-color: rgb(229, 63, 63);
+
+}
+.b{
+    background-color: rgb(34, 113, 216);
+
+}
 
 
 
 
 
+
+.tape-popup {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tape-window {
+  background: #555353;
+  padding: 20px;
+  border: 2px solid white;
+}
+
+.tape-color-picker {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.color-box {
+  width: 24px;
+  height: 24px;
+  border: 2px solid white;
+  cursor: pointer;
+}
+
+.color-box.selected {
+  outline: 3px solid gold;
+}
+
+[data-color="yellow"] { background:#fd4; }
+[data-color="orange"] { background:rgb(255, 186, 76); }
+[data-color="purple"] { background:#a4f; }
+[data-color="green"] { background:#4c4; }
+[data-color="red"] { background:#d44; }
+[data-color="blue"] { background:#48f; }
+
+
+.Disquete{
+     position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+    width:249px;
+    height:251px;
+   border-top-right-radius: 10%;
+
+    background: var(--menu-background);
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+    background: rgb(100, 98, 98);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.telaDisquete{
+     position: absolute;
+  top: 25px;
+  left:50px;
+  
+    width:150px;
+    height:70px;
+   
+
+    background: var(--menu-background);
+    border-top: 3px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+    background: rgb(255, 255, 255);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+        display: flex;
+  flex-direction: column;   /* um em cima do outro */
+     font-size: 20px;
+      font-style: italic;
+      justify-content: center;  /* centraliza verticalmente */
+  align-items: center;      /* centraliza horizontalmente */
+  text-align: center;       /* centraliza o texto */
+}
+
+.anotacaoDisquete{
+     position: absolute;
+  bottom: 0px;
+  left:25px;
+  
+    width:200px;
+    height:100px;
+   
+
+    background: var(--menu-background);
+    border-top: 3px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+    background: rgb(255, 255, 255);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.tagDisquete{
+     position: absolute;
+  bottom: 100px;
+  left:25px;
+  
+    width:200px;
+    height:30px;
+
+    border-top-left-radius: 20%;
+     border-top-right-radius: 20%;
+   
+
+    background: var(--menu-background);
+    border-top: 3px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+    background: rgb(71, 111, 240);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+            display: flex;
+  flex-direction: column;   /* um em cima do outro */
+     font-size: 20px;
+      font-style: italic;
+      justify-content: center;  /* centraliza verticalmente */
+  align-items: center;      /* centraliza horizontalmente */
+  text-align: center;   
+}

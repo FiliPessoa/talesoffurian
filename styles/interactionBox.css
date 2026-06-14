@@ -28,6 +28,54 @@
     color: var(--menu-font-color);
 
 }
+
+.quadroWrapper{    
+
+  display: flex;
+    flex-direction: row;
+    padding-left: 10px;
+
+}
+.quadroWrapper2{    
+
+  display: flex;
+    flex-direction: column;
+     padding-left: 50px;
+
+}
+
+.molduraFogueira{    
+    margin-top: 0px;
+    margin-left:10px;
+    height:175px;
+    width:175px;
+    
+    background: chocolate;
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+
+}
+.imagemFogo{   
+    margin-top: 5px;
+    margin-left: 5px;
+    height:160px;
+    width:160px;
+    padding:4px;
+    background: rgb(224, 221, 208);
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+
+}
+.espacoFogueira{    
+    margin-top: 0px;
+    margin-left:20px;
+    height:175px;
+    width:175px;
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+
+}
+
 .quadro2{    
     margin-top: -131px;
     margin-left:450px;

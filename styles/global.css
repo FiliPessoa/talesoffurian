@@ -12,11 +12,36 @@
     box-sizing: border-box;
 }
 
+@media screen and (orientation: landscape){
+
+    .game-layout{
+        align-items:flex-start;
+        justify-content:center;
+    }
+
+}
+button, canvas {
+    touch-action: none;
+}
+
+
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
 body{
-    background: #333;
-    padding: 0;
-    margin-top:80px;
-    overflow: hidden;
+    background:#333;
+    padding:0;
+    margin:0;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+       min-height:100dvh;
+        color: #000;
+
 }
 
 .game-container{
@@ -24,9 +49,9 @@ body{
     width: 600px;
     height: 384px;
     margin: 0 auto;
-    outline: 1px solid white;
+    outline: 3px solid #7e5f38;;
 
-   
+     flex-shrink:0;
    
 }
 
@@ -89,3 +114,245 @@ body{
     line-height: 180px;
     
 }
+
+.float-text {
+  position: absolute;
+  pointer-events: none;
+  font-weight: bold;
+ color: rgb(202, 201, 201);
+  text-shadow: 0 0 2px black;
+  animation: floatUp 2s ease-out forwards;
+  z-index: 9999;
+}
+
+.help-text {
+  position: absolute;
+  pointer-events: none;
+  font-weight: bold;
+ color: rgb(202, 201, 201);
+  text-shadow: 0 0 2px black;
+  animation: helpUp 20s ease-out forwards;
+  z-index: 9999;
+}
+
+@keyframes helpUp {
+  0% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+}
+@keyframes floatUp {
+  0% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+}
+
+
+.BigMap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 270px;
+  height: 270px;
+  padding: 5px;
+  background: rgb(126, 95, 50);
+}
+
+
+.QuestMenu {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 250px;
+
+  background: rgb(219, 205, 185);
+  overflow-y: auto;
+}
+
+/* 👇 camada que define o sistema de coordenadas */
+.markerLayer {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 260px;
+  height: 260px;
+}
+
+.mapMarker {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgb(255, 255, 255);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+.game-layout{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    
+     outline: 3px solid #7e5f38;
+        border-top-left-radius:20px;
+    border-bottom-left-radius:20px;
+     border-top-right-radius:20px;
+    border-bottom-right-radius:20px;
+}
+
+.mobile-controls,
+.side-menu{
+    width:220px;
+        height: 384px;
+    background-color:#2d2d2d;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+
+.dpad{
+    display:grid;
+
+    gap:5px;
+    
+}
+
+#up{
+    grid-column:2;
+    grid-row:1;
+      border-top-right-radius:20px;
+    border-top-left-radius:20px;
+      background-color:#5f5e5e;
+      color: rgb(202, 201, 201);
+}
+
+#left{
+    grid-column:1;
+    grid-row:2;
+       border-top-left-radius:20px;
+    border-bottom-left-radius:20px;
+         background-color:#5f5e5e;
+        color: rgb(202, 201, 201);
+}
+
+#right{
+    grid-column:3;
+    grid-row:2;
+       border-top-right-radius:20px;
+    border-bottom-right-radius:20px;
+         background-color:#5f5e5e;
+        color: rgb(202, 201, 201);
+}
+
+#down{
+    grid-column:2;
+    grid-row:3;
+       border-bottom-right-radius:20px;
+    border-bottom-left-radius:20px;
+         background-color:#5f5e5e;
+        color: rgb(202, 201, 201);
+}
+#center{
+    grid-column:2;
+    grid-row:2;
+      border-bottom-right-radius:20px;
+    border-bottom-left-radius:20px;
+     border-top-right-radius:20px;
+    border-top-left-radius:20px;
+         background-color:#5f5e5e;
+          outline: 3px solid rgb(255, 234, 48);
+}
+
+#center img {
+    margin-left: -8px;
+     margin-top: -4px;
+    width: 40px;
+    height: 40px;
+}
+.dpad button{
+    width:40px;
+    height:40px;
+    font-size:28px;
+}
+
+.side-menu{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+     border-top-left-radius:20px;
+    border-bottom-left-radius:20px;
+}
+.mobile-controls{
+    border-top-right-radius:20px;
+    border-bottom-right-radius:20px;
+
+    display:flex;
+    flex-direction: column; /* 👈 isso aqui */
+    justify-content:center;
+    align-items:center;
+        gap: 40px; /* 👈 aumenta o espaçamento */
+}
+
+.botoesMenu2{
+        width:180px;
+    height:50px;
+      background-color:#7e5f38;
+      border-top-right-radius:20px;
+    border-bottom-right-radius:20px;
+ color: rgb(202, 201, 201);
+}
+
+.botoesGerais{
+    width:180px;
+    height:50px;
+    background-color:#318f31;
+   color: rgb(202, 201, 201);
+}
+
+.botoesGerais:disabled{
+    background-color:#2d2d2d;
+    cursor:not-allowed;
+    color: #4e4e4e;
+}
+
+.botoesGerais2{
+    width:180px;
+    height:50px;
+    background-color:#c5b100;
+   color: rgb(202, 201, 201);
+}
+
+.botoesGerais2:disabled{
+    background-color:#2d2d2d;
+    cursor:not-allowed;
+    color: #4e4e4e;
+}
+
+.botoesMenu1{
+    width:150px;
+    height:50px;
+      background-color:#7e5f38;
+
+      border-top-left-radius:20px;
+    border-bottom-left-radius:20px;
+  color: rgb(202, 201, 201);
+    
+
+    
+}
+
+

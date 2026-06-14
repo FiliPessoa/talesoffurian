@@ -1,0 +1,153 @@
+ outline: 3px solid rgb(255, 234, 48);
+
+
+Missões de Amanhã
+mudar nome do botão de ação
+-branco como cor das letras(feito)
+preço correto das guitarras (feito)
+finalizar roles de level (mensagens de lvlup, menus com todas as imagens)
+botões da caixa cantante para abrir melodia
+fazer menu das moedas
+abrir só com o ritmo do violao especifico*amanhã
+ver role do ritmo quebrado*amanhã
+ordem correta das poções
+travar quartos de ensaio até o lvl 15
+reorganizar coleção de instrumentos
+premio de 50mil para coleção de instrumentos
+menu musical
+parte do disk, do disco, da cifra, do tape
+finalizar tesouros
+adicionar jade no rio
+
+
+adicionar todos os ritmos
+equalizar volumes
+cadastrar minhas musicas no jogo (cifra,disks)
+
+implementar role de
+
+posteriormennte role do guitar hero das aves
+
+
+coisas para fazer
+-implementar touch nos instrumentos que faltam (feito)
+-implementar confirms (feito parcial)
+-consertar locais das lojas de instrumentos (feito)
+-implementar aviso que não rola de comprar ainda
+-implemeentar fechar menu de lvl antes de abrir outro (feito)
+-implementar letra do use (feito)
+-corrigir o done do menu (feito)
+-corrigir bug da flor
+-fazer o abrir harmonia da caixa cantante, e pife lendario
+-play das harmonias pelo playgeral pela classe melodia
+-implementar todos os ritmos
+
+
+coisas para finalizar
+-implementar todos os ritmos
+-equalizar volumes dos ritmos
+-criar piano
+-fazer tambor eficiente
+-adicionar clique nas cartas no tarot
+-botar ritmo bpm no estudio
+-implementar guardar dinheiro
+-adicionar todas melodias
+-nivelar todos volumes
+
+-finalizar tarot
+-fazer todos disks
+-criar loop player
+-implementar livros(de cifras, livro de furian, de musica, posteriormente tarot e jeahims)
+-cadastrar cifras
+-pife menor
+-fazer apostila
+
+
+Coisas Para fazer amanhã
+-criar asset do pife lendario (feito)
+-adicionar legendary box de percussoes (feito)
+-linkar todos os action box aos instrumentos (feito)
+-gravar audios do violão
+-abrir e fechar flor e violao
+-terminar mensagem do violão (feito)
+-adicionar seleção de tom para compra de pife
+-role das cores das quests (feito)
+-corrigir roles de tape
+
+
+
+
+
+
+-corrigir bug do maps (easy breezy)
+-melhorar posiçoes overworldmaps (done)
+-aperfeiçoar botão das quests (feito)
+-corrigir bugs do buy (feito)
+-nomes dinamicos no use (feito)
+-desenvolver layout de Lvls (no processo)
+
+
+-fazer apostila do pife e do violão
+-terminar logica das quests iniciais
+-fazer piano
+-implementar tarot
+-corrigir bug da flor
+-salvar coordenadas do personagem
+
+
+Coisas Para fazer do som
+
+-Corrigir save do violão (check)
+-Corrigir bug de drag do violão (check)
+-linkar tom das flores no pife e na caixa (check)
+-linkar tom do violão na melodia (check)
+-botão play e pause unico para Master (check)
+-corrigir remover block dos salvos (check)
+-implementar drag de compassos na percussão
+-implementar mudar timbre (check)
+-implementar mudar ritmo (check)
+-implementar todos os ritmos
+-criar biblioteca de pifes (feito)
+-criar tape (check)
+
+
+coisas para fazer depois
+-novos instrumentos visual (feito)
+-novos instrumentos tocar
+-corrigir bug da moeda no banco/inv (feito)
+-bug transição de lvl
+-corrigir bugs do buy
+corrigir bugs de lvl
+-corrigir outros bugs banco/inv (feito)
+-corrigir bug do banco (check)
+-lvls poções (check)
+-consumir poções (check)
+-implementar quests
+-bugs de tape
+-implementar tarot
+-corrigir bug da flor
+-correção de todos os bugs
+-biblioteca de cifras
+-conectar ao firebase
+
+
+
+verificar correção bug do vergalhão (feito)
+feito(corrigir bug do lvl up na pesca)
+feito(corrigir bug do barco)
+corrigir bug do misturar(feito com maestria)
+implementar logica da fogueira e do vergalhão(feito lindamente)
+abrir cifra (feito)
+criar play pife(lindo)
+criar estudio(promissor)
+salvar inv e storage no local(feito)
+criar baixo
+criar guita solo
+criar piano
+função do use(feito)
+esconder tesouros(no processo)
+implementar logica de cifras
+bird hero
+
+
+

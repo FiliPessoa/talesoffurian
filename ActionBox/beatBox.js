@@ -3,6 +3,7 @@ class BeatBox{
         this.text = text;
         this.onComplete = onComplete;
         this.element = null;
+        this.blocksGameplay = true;
     }
     createElement() {
         this.element = document.createElement("div");

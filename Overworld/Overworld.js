@@ -50,21 +50,364 @@ class Overworld{
         document.addEventListener("PersonWalkingComplete", e => {
             if (e.detail.whoId === "hero") {
                this.map.checkForFutstepCutscene()
+                 saveGame();
             }
 
         })
     }
-    startMap(mapConfig) {
-        this.map = new OverworldMap(mapConfig);
-        this.map.overworld = this;
-        this.map.mountObjects();
+    
+   startMap(mapConfig, spawn=null) {
+
+    this.map = new OverworldMap(mapConfig);
+
+    // 👇 ESSENCIAL
+    this.map.id = mapConfig.id;
+
+    this.map.overworld = this;
+    this.map.mountObjects();
+
+    if (spawn) {
+    const hero = this.map.gameObjects.hero;
+
+// limpa posição antiga
+this.map.removeWall(hero.x, hero.y);
+
+// seta nova posição
+hero.x = utils.withGrid(spawn.x);
+hero.y = utils.withGrid(spawn.y);
+hero.direction = spawn.direction || "down";
+
+// registra nova posição corretamente
+this.map.addWall(hero.x, hero.y);
     }
 
+    window.currentMap = this.map;
+    window.overworld = this;
+}
+//window.currentMap = map;
 
+setupMobileControls(){
+
+    bindButton("up", "up", this.directionInput);
+    bindButton("down", "down", this.directionInput);
+    bindButton("left", "left", this.directionInput);
+    bindButton("right", "right", this.directionInput);
+
+}
+bindBackButton(){
+
+    const button = document.getElementById("backBtn");
+
+    const handler = (e)=>{
+        e.preventDefault();
+
+        const topUI = getTopUI();
+
+
+         console.log("BACK");
+    console.log("TOP:", topUI);
+    console.log("STACK:", uiStack.map(x => x.constructor.name));
+
+        if(topUI && topUI.done){
+            topUI.done();
+        }
+    };
+
+    button.addEventListener("click", handler);
+    button.addEventListener("touchstart", handler);
+}
+
+bindActionButton(){
+
+    const button = document.getElementById("acccct");
+
+    const handler = (e)=>{
+        e.preventDefault();
+
+        const topUI = getTopUI();
+
+        if(!topUI) return;
+
+        if(topUI.confirm){
+            topUI.confirm();
+        }
+    };
+
+    button.addEventListener("click", handler);
+    button.addEventListener("touchstart", handler);
+
+
+}
+
+bindInventoryButton() {
+
+    const button = document.getElementById("inv");
+
+    if (!button) return;
+
+    const handler = (e) => {
+        e.preventDefault();
+         const top = getTopUI();
+
+    if (top && top.blocksGameplay) return;
+
+    const existingInventory = uiStack.find(ui => ui instanceof Inventory);
+
+    if (existingInventory) {
+      const ony = uiStack.find(ui => ui instanceof ItemBox);
+    if (ony) ony.done();
+        existingInventory.done(); // fecha
+         
+        return; // 🔥 PARA AQUI
+       
+    }
+
+    const inventory = new Inventory({
+        onComplete: () => console.log('closed'),
+    });
+
+    inventory.init(document.querySelector(".game-container"));
+    };
+
+    button.addEventListener("click", handler);
+    button.addEventListener("touchstart", handler);
+}
+
+bindMenuButton() {
+
+    const button = document.getElementById("menu");
+
+    if (!button) return;
+
+    const handler = (e) => {
+        e.preventDefault();
+         const top = getTopUI();
+
+    if (top && top.blocksGameplay) return;
+
+    const existingBasicInfo = uiStack.find(ui => ui instanceof BasicInfo);
+
+    if (existingBasicInfo) {
+        existingBasicInfo.done(); // fecha
+        const omy = uiStack.find(ui => ui instanceof MiniMap);
+    if (omy) omy.done();
+    const oezy = uiStack.find(ui => ui instanceof LevelInfo);
+    if (oezy) oezy.done();
+        return; // 🔥 PARA AQUI
+    }
+
+        const consoleLog = new BasicInfo({
+            onComplete: () => console.log('closed'),
+            
+        })
+        consoleLog.init( document.querySelector(".game-container"));
+
+        const map = new MiniMap({
+            onComplete: () => console.log('closed'),
+            
+        })
+        map.init( document.querySelector(".game-container"));
+         const lvlInfo = new LevelInfo({
+            onComplete: () => console.log('closed'),
+            
+        })
+        lvlInfo.init( document.querySelector(".game-container"));
+    };
+
+    button.addEventListener("click", handler);
+    button.addEventListener("touchstart", handler);
+}
+
+bindMissionButton() {
+
+    const button = document.getElementById("mission");
+
+    if (!button) return;
+
+    const handler = (e) => {
+        e.preventDefault();
+         const top = getTopUI();
+
+    if (top && top.blocksGameplay) return;
+
+      if(mission1Complete==false && mission3Complete==false && mission2Complete==false) {
+
+    const existingquestMenu = uiStack.find(ui => ui instanceof  QuestAprendendoAPescar);
+
+    if (existingquestMenu) {
+        existingquestMenu.done(); // fecha
+        return; // 🔥 PARA AQUI
+    }
+
+     const quest1 = new QuestAprendendoAPescar({
+     // text:"Misturar",
+      onComplete: () => console.log('closed')
+  })
+  quest1.init( document.querySelector(".game-container"));
+    }
+
+      if(mission1Complete==true && mission3Complete==false && mission2Complete==false) {
+
+    const existingquestMenu = uiStack.find(ui => ui instanceof  QuestIntroduçãoAlquimia);
+
+    if (existingquestMenu) {
+        existingquestMenu.done(); // fecha
+        return; // 🔥 PARA AQUI
+    }
+
+     const quest1 = new QuestIntroduçãoAlquimia({
+     // text:"Misturar",
+      onComplete: () => console.log('closed')
+  })
+  quest1.init( document.querySelector(".game-container"));
+    }
+
+     if(mission1Complete==true && mission3Complete==true && mission2Complete==false) {
+
+    const existingquestMenu = uiStack.find(ui => ui instanceof  QuestFazerPife);
+
+    if (existingquestMenu) {
+        existingquestMenu.done(); // fecha
+        return; // 🔥 PARA AQUI
+    }
+
+     const quest1 = new QuestFazerPife({
+     // text:"Misturar",
+      onComplete: () => console.log('closed')
+  })
+  quest1.init( document.querySelector(".game-container"));
+    }
+
+    if(mission1Complete==true && mission2Complete==true && mission3Complete==true) {
+
+    const existingquestMenu = uiStack.find(ui => ui instanceof  QuestMenu);
+
+    if (existingquestMenu) {
+        existingquestMenu.done(); // fecha
+        return; // 🔥 PARA AQUI
+    }
+
+     const questMenu = new QuestMenu({
+     // text:"Misturar",
+      onComplete: () => console.log('closed')
+  })
+  questMenu.init( document.querySelector(".game-container"));}
+    };
+      button.addEventListener("click", handler);
+    button.addEventListener("touchstart", handler);
+}
+
+bindLevelButton() {
+
+    const button = document.getElementById("levels");
+
+    if (!button) return;
+
+    const handler = (e) => {
+        e.preventDefault();
+
+          const top = getTopUI();
+
+    if (top && top.blocksGameplay) return;
+
+    const existingSkillMenu = uiStack.find(ui => ui instanceof MainLevelMenu);
+
+    if (existingSkillMenu) {
+        existingSkillMenu.done(); // fecha
+        return; // 🔥 PARA AQUI
+    }
+        const skillMenu = new MainLevelMenu({
+            onComplete: () => console.log('closed'),
+            
+        })
+        skillMenu.init( document.querySelector(".game-container"));
+    };
+      button.addEventListener("click", handler);
+    button.addEventListener("touchstart", handler);
+}
+
+bindMergeButton() {
+
+    const button = document.getElementById("merge");
+
+    if (!button) return;
+
+    const handler = (e) => {
+        e.preventDefault();
+        const top = getTopUI();
+
+    if (top && top.blocksGameplay) return;
+
+    const existingMergeBox = uiStack.find(ui => ui instanceof MergeBox);
+
+    if (existingMergeBox) {
+        existingMergeBox.done(); // fecha
+        return; // 🔥 PARA AQUI
+    }
+        const mergeBox = new MergeBox({
+            text:"Misturar",
+            onComplete: () => console.log('closed')
+        })
+        mergeBox.init( document.querySelector(".game-container"));
+    };
+      button.addEventListener("click", handler);
+    button.addEventListener("touchstart", handler);
+}
+bindCollectionButton() {
+
+    const button = document.getElementById("collection");
+
+    if (!button) return;
+
+    const handler = (e) => {
+        e.preventDefault();
+         const top = getTopUI();
+
+    if (top && top.blocksGameplay) return;
+
+    const existingCollectionMenu = uiStack.find(ui => ui instanceof CollectionMenu);
+
+    if (existingCollectionMenu) {
+        existingCollectionMenu.done(); // fecha
+        return; // 🔥 PARA AQUI
+    }
+
+  const collectMenu = new CollectionMenu({
+      text:"Misturar",
+      onComplete: () => console.log('closed')
+  })
+  collectMenu.init( document.querySelector(".game-container"));
+    };
+      button.addEventListener("click", handler);
+    button.addEventListener("touchstart", handler);
+}
 
     init() {
+    //localStorage.removeItem("saveGame");
+    console.log("OverworldMaps:", window.OverworldMaps);
+        const save = JSON.parse(localStorage.getItem("saveGame"));
 
-        this.startMap(window.OverworldMaps.Galpao);
+console.log("SAVE:", save);
+
+if (save) {
+  console.log("MAPA BUSCADO:", save.map);
+  console.log("MAPA EXISTE:", window.OverworldMaps[save.map]);
+}
+
+  if (save) {
+    this.startMap(
+      window.OverworldMaps[save.map],
+      {
+        x: save.x / 16,
+        y: save.y / 16,
+        direction: save.direction
+      }
+    );
+  } else {
+ this.startMap(window.OverworldMaps.World);
+  }
+   
+  console.log("PORTA WALL?", window.overworld.map.walls["464,736"]);
 
         this.bindActionInput(); 
         this.bindHeroPositionCheck();
@@ -72,110 +415,47 @@ class Overworld{
         this.directionInput = new DirectionInput();
         this.directionInput.init();  
         
-         
+             this.setupMobileControls(); // 👈 depois disso
+             this.bindBackButton(); // 👈 AQUI
+             this.bindActionButton();
+             this.bindInventoryButton();
+             this.bindMenuButton();
+             this.bindMissionButton();
+             this.bindLevelButton();
+             this.bindMergeButton();
+             this.bindCollectionButton();
 
         this.startGameLoop();
 
 
+waitForGameReady().then(() => {
           this.map.startCutscene([
-            // {type:"metronomo", text:"Tambor"},
-            // {who: "hero",type:"walk",direction:"up"},
-            // {who: "hero",type:"walk",direction:"up"},
-            // {who: "hero",type:"walk",direction:"up"},
-            // {who: "character2",type:"walk",direction:"up"},
-            // {who: "character2",type:"walk",direction:"up"},
-            // {who: "character2",type:"walk",direction:"right"},
-            // {who: "character2",type:"walk",direction:"right"},
-            // {who: "character2",type:"walk",direction:"right"},
-            // {who: "character2",type:"walk",direction:"up"},
-            // {who: "character2",type:"walk",direction:"up"},
-            // {who: "character2",type:"walk",direction:"up"},
-            // {who: "character2",type:"walk",direction:"up"},
-            // {who: "character2",type:"walk",direction:"up"},
-            // {who: "character2",type:"walk",direction:"up"},  
-            // {who: "character2",type:"walk",direction:"up"},
-            // {who: "character2",type:"walk",direction:"up"},
-            // {who: "character2",type:"walk",direction:"up"},
-            // {who: "character2",type:"walk",direction:"left"},
-            // {who: "character2",type:"walk",direction:"left"},
-            // {who: "character2",type:"walk",direction:"left"},
-            // {who: "character2",type:"stand",direction:"down",time:1800},
-            // {who: "character2",type:"walk",direction:"left"},
-            // {who: "character2",type:"walk",direction:"left"},
-            // {who: "character2",type:"walk",direction:"left"},
-            // {who: "character2",type:"walk",direction:"down"},  
-            // {who: "character2",type:"walk",direction:"down"},
-            // {who: "character2",type:"walk",direction:"down"},
-            // {who: "character2",type:"walk",direction:"down"},
-            // {who: "character2",type:"walk",direction:"down"},
-            // {who: "character2",type:"walk",direction:"down"},
-            // {who: "character2",type:"walk",direction:"down"},
-            // {who: "character2",type:"walk",direction:"right"},
-            // {who: "hero",type:"stand",direction:"up",time:800},
             
-          
-          
-          
-            
-            // {type:"textMessage", text:" Laurian: in the next full moon there will be a festival in this island"},
-            // {type:"textMessage", text:" Laurian: and i don`t have a drummer yet."},
-            // {type:"textMessage", text:" Laurian: I was wondering if you'd be interested in playing drums with me for the full moon party."},
-            // {who: "hero",type:"stand",direction:"up",time:800},
-            // {type:"textMessage", text:" Furian: Wow, that would be awesome! I'd love to play with you."},
-            // {who: "hero",type:"stand",direction:"up",time:800},
-            // {type:"textMessage", text:" Laurian: Great! I'll show you the rhythms we'll be playing."},
-            // {type:"textMessage", text:" Laurian: But first we start with the basics."},
-            // {who: "character2",type:"walk",direction:"up"},
-            // {who: "character2",type:"walk",direction:"up"},
-            // {who: "character2",type:"walk",direction:"up"},
-            // {who: "character2",type:"walk",direction:"right"},
-            // {who: "character2",type:"walk",direction:"right"},
-            // {who: "character2",type:"stand",direction:"down",time:800},
-            // {type:"textMessage", text:"Laurian: The percussion has 3 main elements. the hi hat, the kick, and the snare."},
-            // {type:"textMessage", text:"Laurian: The hi hat has the higher pitch and it counts the tempo of the beat."},
-            // {type:"textMessage", text:"Laurian: "},
-            // {type:"textMessage", text:"Laurian: In partitures, the note has diferent names acording to the amount of times it plays in one compass loop."},
-            // {type:"textMessage", text:"Laurian: If the note is played twice in the compass it is called minima."},
-            // {type:"textMessage", text:"Laurian: If the note is played 4 times is called seminima."},
-            // {type:"textMessage", text:"Laurian: If the note is played 8 times is called colcheia."},
-            // {type:"textMessage", text:"Laurian: and if the note is played 16 times it is called semicolcheia."},
-            // {type:"hihat", text:"Tambor"},
-            // {type:"textMessage", text:"Laurian: while the hi hat marks the cadence of the music, the kick and the snare accentuate certain positions of the beat"},
-            // {type:"textMessage", text:"Laurian: The kick accentuate the lowest tone of the percussion"},
-            // {type:"kick", text:"Tambor"},
-            // {type:"textMessage", text:"Laurian: and the snare accentuate a higher tone of the percussion"},
-            // {type:"clap", text:"Tambor"},
-            // {type:"textMessage", text:"Laurian: the way that kick and snare are combined in the beat determinate the rhythm of the song."},
-            // {type:"textMessage", text:"Laurian: come here so i can show you the first rhythm"},
-            // {who: "character2",type:"walk",direction:"left"},
-            // {who: "character2",type:"walk",direction:"left"},
-            // {who: "character2",type:"stand",direction:"right",time:800},
-            // {who: "hero",type:"walk",direction:"right"},
-            // {who: "hero",type:"walk",direction:"right"},
-            // {who: "hero",type:"walk",direction:"up"}, 
-            // {who: "hero",type:"walk",direction:"up"}, 
-            // {who: "hero",type:"walk",direction:"up"}, 
-            // {who: "hero",type:"walk",direction:"up"}, 
-            // {who: "hero",type:"walk",direction:"left"},
-            // {who: "hero",type:"walk",direction:"left"},
-            // {who: "hero",type:"stand",direction:"down",time:800},
-            // {type:"textMessage", text:"Laurian: in the first song the hi hat will be played in Colcheia"},
-            
-            
-            // {type:"metronomo", text:"Tambor"},
-           
-             
-          
-              
-           
-            
-          
+       /*     {type:"textMessage", text:`Olá ${window.userId}, Bem vindo a Ilha de Furian`,},
+            {type:"textMessage", text:" Furian não está em casa agora, ele teve que fazer uma viagem para o sul"},
+            {type:"textMessage", text:" Mas ele avisou que você estaria a caminho, então sinta-se em casa"},
+            {type:"textMessage", text:" Imagino que você esteja com fome, mas não temos nada para comer"},
+            {type:"textMessage", text:" que tal pescar uns peixes para cozinhar uma refeição?"},
+            { type:"questMenu", quest:"quest1" }*/
+  
        
           ])
-          
+         })
+        } 
           
           
   
-
-    }
 }
+
+
+function waitForGameReady() {
+  return new Promise(resolve => {
+    const check = () => {
+      if (window.gameReady) resolve();
+      else requestAnimationFrame(check);
+    };
+    check();
+  });
+}
+
+

@@ -2,11 +2,13 @@ let estoque4 = [
     new Caixa(),
     new Piano(),
     new Pife(),
+    new Tablet(),
 ];
 let loja4asset = [
-    `<img width="50" height="50"id="randomImage" src="/image/instrumentos/caixa.png" alt=""onclick="caixa()">
-    <img width="50" height="50"id="randomImage" src="/image/instrumentos/piano.png" alt=""onclick="piano()">
-    <img width="50" height="50"id="randomImage" src="/image/instrumentos/pife.png" alt=""onclick="pife()">`
+    `<img width="50" height="50"id="randomImage" src="/image/instrumentos/caixa.png" alt=""onclick="openBuyBox({ id: '${estoque4[0].id}', price: '${estoque4[0].price}' ,src: '${estoque4[0].sprite.image.src}' })"">
+    <img width="50" height="50"id="randomImage" src="/image/instrumentos/piano.png" alt=""onclick="openBuyBox({ id: '${estoque4[1].id}', price: '${estoque4[1].price}' ,src: '${estoque4[1].sprite.image.src}' })"">
+    <img width="50" height="50"id="randomImage" src="/image/instrumentos/pife.png" alt=""onclick="openBuyBox({ id: '${estoque4[2].id}', price: '${estoque4[2].price}' ,src: '${estoque4[2].sprite.image.src}' })"">
+      <img width="50" height="50"id="randomImage" src="/image/instrumentos/tablet.png" alt=""onclick="openBuyBox({ id: '${estoque4[3].id}', price: '${estoque4[3].price}' ,src: '${estoque4[3].sprite.image.src}' })"">`
 ];
 
 class Loja4 {
@@ -44,19 +46,34 @@ class Loja4 {
         }
 
         this.actionListener = new KeyPressListener("Enter", () => {
-            this.actionListener.unbind();
-            this.done();
+         if (getTopUI() !== this) return;
+    this.done();
         });
     }
 
-    done() {
-        this.element.remove();
-        this.onComplete();
-    }
+   done() {
+    // 🔒 evita rodar duas vezes
+    if (!this.element) return;
+
+    // 🔥 desbind dos listeners
+    if (this.actionListener) this.actionListener.unbind();
+
+    // 🔥 remove do DOM
+    this.element.remove();
+    this.element = null;
+
+    // 🔥 remove ESTA instância da stack (não o topo)
+    removeUI(this);
+
+    if (this.onComplete) this.onComplete();
+
+   // console.log("STACK:", uiStack.map(ui => ui.constructor.name));
+}
 
     init(container) {
         this.createElement();
         container.appendChild(this.element);
+        pushUI(this);
     }
 }
 function caixa() {

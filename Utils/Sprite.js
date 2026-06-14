@@ -66,9 +66,11 @@ this.image.onload = () => {
         const left = this.gameObject.left;
         const top = this.gameObject.top;
         
-     
 
-        const [framex, framey] = this.frame;
+       const [baseFrameX, baseFrameY] = this.frame;
+
+const framex = baseFrameX + (this.gameObject.frameAdjustX || 0);
+const framey = baseFrameY + (this.gameObject.frameAdjustY || 0);
         
 
         this.isLoaded && ctx.drawImage(this.image,

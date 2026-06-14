@@ -1,17 +1,23 @@
 class SellBox {
-    constructor({ id, price, src, i, onComplete }) {
+    constructor({ id, instanceId, price, item,src, displayName, onComplete }) {
         this.id = id;
+        this.instanceId = instanceId;
         this.price = price;
+        this.item = item;
         this.src = src;
+        this.displayName = item.displayName !== "undefined" ? item.displayName : item.id;
         this.onComplete = onComplete;
         this.element = null;
+        this.hotkey = "Vender (U)";
     }
 
     createElement() {
         this.element = document.createElement("div");
         this.element.classList.add("ConsoleLog");
         this.element.innerHTML = `
-            <div class="username">${this.id}</div>
+            <div class="username">
+  ${this.item.displayName && this.item.displayName !== "undefined" ? this.item.displayName : this.item.id}
+</div>
             <div class="money">$${this.price}</div>
             <div class="itens">
                 <button class="butao1">sell</button>
@@ -23,35 +29,72 @@ class SellBox {
          
             
         this.element.querySelector(".butao1").addEventListener("click", () => {
-            sell(this.id);
+            sell(this.instanceId);
         });
 
         this.element.querySelector(".butao2").addEventListener("click", () => {
-            close();
+            Amount();
         });
 
-        this.actionListener = new KeyPressListener("Enter", () => {
-            this.actionListener.unbind();
-            this.done();
+          this.actionListener = new KeyPressListener("KeyU", () => {
+             sell(this.instanceId);
         });
+        
+       this.actionListener = new KeyPressListener("Enter", () => {
+             if (getTopUI() !== this) return;
+    this.done();
+        });
+   
     }
 
+
+    confirm(){
+         sell(this.instanceId);
+    }
+
+   done() {
+    // 🔒 evita rodar duas vezes
+    if (!this.element) return;
+
+    // 🔥 desbind dos listeners
+    if (this.actionListener) this.actionListener.unbind();
+
+    // 🔥 remove do DOM
+    this.element.remove();
+    this.element = null;
+
+    // 🔥 remove ESTA instância da stack (não o topo)
+    removeUI(this);
+
+    if (this.onComplete) this.onComplete();
+
+      
+
+   // console.log("STACK:", uiStack.map(ui => ui.constructor.name));
+}
+ 
  
 
-    done() {
-        this.element.remove();
-        this.onComplete();
-    }
-
     init(container) {
+           const existingSellBoxes = uiStack.filter(
+        ui => ui instanceof SellBox && ui !== this
+    );
+
+    existingSellBoxes.forEach(box => box.done());
+
         this.createElement();
         container.appendChild(this.element);
+          pushUI(this);
+          acccct.textContent = `${this.hotkey}`;
     }
 }
 
 function sell(indexOfObjectToRemove) {
     hasMoney=false;
-    const indexToRemove1 = inv.findIndex((object) => object.id === indexOfObjectToRemove);
+    console.log("/////")
+    console.log(indexOfObjectToRemove)
+    console.log("/////")
+    const indexToRemove1 = inv.findIndex((object) => object.instanceId === indexOfObjectToRemove);
     console.log(indexToRemove1)
      const price = inv[indexToRemove1].price;
      const ObjectId = inv[indexToRemove1].id;
@@ -63,17 +106,30 @@ function sell(indexOfObjectToRemove) {
         return accumulator;
     }, 0);
     if (ObjectId === 'moeda') {
+           /////////////////////////////////
         const itemBox = new ItemBox({
             id: ObjectId,
             price: price,
             src: sourceImage,
+
+            
           
             onComplete: () => console.log('closed')
+
         });
         itemBox.init(document.querySelector(".game-container"));
+        
     
 
     }else{
+        inv.forEach((object) => {
+  
+            if (object.id === indexOfObjectToRemove) {
+                hasItem = true;
+                console.log("fruto found")
+            }else{console.log("fruto not found")}
+       
+       })
 
     inv.forEach((object) => {
         if (object.id === 'moeda') {
@@ -86,8 +142,13 @@ function sell(indexOfObjectToRemove) {
     });
      // Remove the object
      inv.splice(indexToRemove1, 1);
-
+     showFloatText(`+$${price}`, 450, 250, "rgb(97, 218, 75)");
      // Add a Moeda with the amount equal to the price
+
+       if(quest2Progress5==true && quest2Progress6==false && mission2Complete == false){
+      quest2Progress6=true
+       localStorage.setItem('quest2Progress6', quest2Progress6);
+    }
 
      inv.forEach((object) => {
         if (object.id === 'moeda') {
@@ -116,19 +177,86 @@ function sell(indexOfObjectToRemove) {
 updateTotalAmount(totalAmount2+price);
      console.log(`Sold object for ${price} Moeda(s). Current Moeda amount: ${totalAmount}`);
      const troco = inv.findIndex((object) => object.id === "moeda");
+     hasSellItem = false
+
+     inv.forEach((object) => {
+   
+         if (object.id === indexOfObjectToRemove) {
+             hasSellItem = true;
+         }
+    
+    })
+     if (hasSellItem===true){
+         const sellBox = uiStack.find(ui => ui instanceof SellBox);
+
+if (sellBox) sellBox.done();
+        const itemBox1 = new SellBox({
+            id: ObjectId,
+            price: price,
+            src: sourceImage,
+          
+            onComplete: () => console.log('closed')
+        });
+         itemBox1.init(document.querySelector(".game-container"));
+        // const itemBox = new ItemBox({
+        //     id: inv[troco].id,
+        //     price: inv[troco].price,
+        //     src: inv[troco].sprite.image.src,
+          
+        //     onComplete: () => console.log('closed')
+        // });
+        // itemBox.init(document.querySelector(".game-container"));
+        
+   
+
+
+if (comprador) comprador.refresh();
+            console.log(hasSellItem)
+
+         
+
+             
+  saveInventory() 
+     }else{
+           const sellBox = uiStack.find(ui => ui instanceof SellBox);
+
+if (sellBox) sellBox.done();
+
+const itemBox22 = uiStack.find(ui => ui instanceof ItemBox);
+
+if (itemBox22) itemBox22.done();
+
+
+ if(quest2Progress6==false && mission2Complete==true){
+
      const itemBox = new ItemBox({
         id: inv[troco].id,
         price: inv[troco].price,
         src: inv[troco].sprite.image.src,
+        item: inv[troco],
       
         onComplete: () => console.log('closed')
     });
     itemBox.init(document.querySelector(".game-container"));
+ }
+   const comprador = uiStack.find(ui => ui instanceof Comprador);
+if (comprador) comprador.refresh();
+saveInventory() 
+      
     }
-// sellBox.removeElement();
-const inventory = new Loja5({
+}
+// const comprador = new Comprador({
 
-onComplete: () => console.log('closed')
-});
-inventory.init(document.querySelector(".game-container"));
+// onComplete: () => console.log('closed')
+// });
+// comprador.init(document.querySelector(".game-container"));
+console.log(quest2Progress6)
+console.log(mission2Complete)
+    if(quest2Progress6==true && mission2Complete==false){
+                  const comprador = uiStack.find(ui => ui instanceof Comprador);
+if (comprador) comprador.done();
+      const quest1 = new QuestFazerPife({})
+                      quest1.init( document.querySelector(".game-container"));
+    }
+
     } 

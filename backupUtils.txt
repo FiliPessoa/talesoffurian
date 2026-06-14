@@ -1,0 +1,51 @@
+getEdgeColor() {
+
+  const tempCanvas = document.createElement("canvas");
+  const tctx = tempCanvas.getContext("2d");
+
+  tempCanvas.width = this.lowerImage.width;
+  tempCanvas.height = this.lowerImage.height;
+
+  // desenha o mapa no canvas temporário
+  tctx.drawImage(this.lowerImage, 0, 0);
+
+  // pixel da borda inferior esquerda
+  const data = tctx.getImageData(
+    0,
+    this.lowerImage.height - 1,
+    1,
+    1
+  ).data;
+
+  return `rgb(${data[0]}, ${data[1]}, ${data[2]})`;
+}
+
+
+
+    drawLowerImage(ctx, cameraPerson){
+
+     if (this.useEdgeBackground) {
+    const edgeColor = this.getEdgeColor(cameraPerson, ctx.canvas);
+
+    if (edgeColor) {
+      ctx.fillStyle = edgeColor;
+      ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    }
+  }
+
+        ctx.drawImage(this.lowerImage,utils.withGrid(10)-cameraPerson.x,utils.withGrid(12) - cameraPerson.y)
+    }
+
+
+
+
+
+    startMap(mapConfig) {
+        this.map = new OverworldMap(mapConfig);
+        this.map.overworld = this;
+        this.map.mountObjects();
+      this.map.lowerImage.addEventListener("load", () => {
+        this.map.backgroundColor = this.map.getEdgeColor();
+        console.log("Background:", this.map.backgroundColor);
+    });
+    }

@@ -5,6 +5,7 @@ class Person extends GameObject {
         this.isStanding = false;
         this.isPlayerControlled = config.isPlayerControlled || false
         
+        
 
         this.directionUpdate = {
             "up":["y",-1],

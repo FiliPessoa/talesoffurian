@@ -5,7 +5,7 @@ let estoque2 = [
     new Cachimbo2(),
 ];
 let loja2asset = [
-    `<img width="50" height="50"id="randomImage" src="/image/plant/bud.png" alt=""onclick="openBuyBox({ id: '${estoque2[0].id}', price: '${estoque2[0].price}' ,src: '${estoque2[0].sprite.image.src}' })">
+    `<img width="50" height="50"id="randomImage" src="/image/ingredients/bud.png" alt=""onclick="openBuyBox({ id: '${estoque2[0].id}', price: '${estoque2[0].price}' ,src: '${estoque2[0].sprite.image.src}' })">
     <img width="50" height="50"id="randomImage" src="/image/tools/bong.png" alt=""onclick="openBuyBox({ id: '${estoque2[1].id}', price: '${estoque2[1].price}' ,src: '${estoque2[1].sprite.image.src}' })">
     <img width="50" height="50"id="randomImage" src="/image/tools/cachimbo.png" alt=""onclick="openBuyBox({ id: '${estoque2[2].id}', price: '${estoque2[2].price}' ,src: '${estoque2[2].sprite.image.src}' })">
     <img width="50" height="50"id="randomImage" src="/image/tools/cachimbo2.png" alt=""onclick="openBuyBox({ id: '${estoque2[3].id}', price: '${estoque2[3].price}' ,src: '${estoque2[3].sprite.image.src}' })">`
@@ -47,19 +47,34 @@ class Loja2 {
         }
 
         this.actionListener = new KeyPressListener("Enter", () => {
-            this.actionListener.unbind();
-            this.done();
+         if (getTopUI() !== this) return;
+    this.done();
         });
     }
 
-    done() {
-        this.element.remove();
-        this.onComplete();
-    }
+   done() {
+    // 🔒 evita rodar duas vezes
+    if (!this.element) return;
+
+    // 🔥 desbind dos listeners
+    if (this.actionListener) this.actionListener.unbind();
+
+    // 🔥 remove do DOM
+    this.element.remove();
+    this.element = null;
+
+    // 🔥 remove ESTA instância da stack (não o topo)
+    removeUI(this);
+
+    if (this.onComplete) this.onComplete();
+
+   // console.log("STACK:", uiStack.map(ui => ui.constructor.name));
+}
 
     init(container) {
         this.createElement();
         container.appendChild(this.element);
+        pushUI(this);
     }
 }
 function bud() {

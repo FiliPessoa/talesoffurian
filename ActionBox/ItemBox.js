@@ -1,17 +1,20 @@
 class ItemBox {
-    constructor({ id, price, src, i, onComplete }) {
-        this.id = id;
-        this.price = price;
-        this.src = src;
-        this.onComplete = onComplete;
-        this.element = null;
-    }
+    constructor({ id, instanceId,price, src, item, onComplete }) {
+  this.id = id;
+  this.instanceId = instanceId;
+  this.price = price;
+  this.src = src;
+  this.item = item.item || item; 
+  this.onComplete = onComplete;
+  this.element = null;
+  this.hotkey = " (U)";
+}
 
     createElement() {
         this.element = document.createElement("div");
         this.element.classList.add("ConsoleLog");
         this.element.innerHTML = `
-            <div class="username">${this.id}</div>
+            <div class="username">${this.item.displayName ?? this.item.id}</div>
             <div class="money">$${this.price}</div>
             <div class="itens">
                 <button class="butao1">use</button>
@@ -21,32 +24,81 @@ class ItemBox {
                 <img width="100" height="100" id="inventaryImage" src='${this.src}' alt="">
             </div>`;
          
-            
-        this.element.querySelector(".butao1").addEventListener("click", () => {
-            prepareCider();
-        });
+            console.log(this.item)
+       this.element.querySelector(".butao1").addEventListener("click", () => {
+
+    this.item.use();   // chama a função específica do item
+
+
+    //this.element.remove();
+   // this.done();
+
+});
+
+
+const botaoName = this.element.querySelector(".butao1");
+botaoName.textContent=this.item.title || "Usar"
+if(this.item.title=="Tocar"){
+this.hotkey = " (P)"
+}
+
+  acccct.textContent = ` ${this.item.title || "Usar"}${this.hotkey}`;
 
         this.element.querySelector(".butao2").addEventListener("click", () => {
-            removeObjectByIndex(this.id);
+            console.log(this.instanceId)
+            removeObjectByIndex(this.item);
+            saveInventory()
         });
 
-        this.actionListener = new KeyPressListener("Enter", () => {
-            this.actionListener.unbind();
-            this.done();
-        });
+       
+
+    this.actionListener = new KeyPressListener("Enter", () => {
+        if (getTopUI() !== this) return;
+        this.done();
+         if(window.ghahafd == "peixe1cozido" && quest1Progress3==true && mission1Complete == false){
+                      const quest1 = new QuestAprendendoAPescar({})
+                      quest1.init( document.querySelector(".game-container"));
+                       const eny = uiStack.find(ui => ui instanceof Inventory);
+    if (eny) eny.done();
+  }
+    });
+    this.uListener = new KeyPressListener("KeyU", () => {
+        this.item.use()
+    });
     }
 
  
-
-    done() {
-        this.element.remove();
-        this.onComplete();
+    confirm(){
+         this.item.use()
     }
+
+ done() {
+  if (!this.element) return;
+
+  if (this.enterListener) this.enterListener.unbind();
+    if (this.uListener) this.uListener.unbind();
+
+  this.element.remove();
+  this.element = null;
+
+  removeUI(this);
+
+  if (this.onComplete) this.onComplete();
+
+  stopFloatHelp("itemBoxUse")
+  stopFloatHelp("itemBoxDrop")
+
+ 
+  //console.log("STACK:", uiStack.map(ui => ui.constructor.name));
+}
 
     init(container) {
         this.createElement();
         container.appendChild(this.element);
+        pushUI(this);
+       
     }
+    
 }
 //  function openItemBox(itemList, index) {
 //      const itemBox = new ItemBox({
@@ -66,23 +118,47 @@ class ItemBox {
 //  }
 
 // Function to remove the selected object
+function removeObjectByIndex(item) {
+    let instanceId = item.instanceId
+    const index = inv.findIndex(object => object.instanceId === instanceId);
+    if (index === -1) return;
 
+    inv.splice(index, 1);
 
-function removeObjectByIndex(indexToRemove) {
+    const inventory = uiStack.find(ui => ui instanceof Inventory);
+    if (inventory) {
+        inventory.refresh();
+    }
+     
+    const itemBox = uiStack.find(ui => ui instanceof ItemBox);
+    if (itemBox) itemBox.done();
 
-        // Check if the index is within valid bounds
-        const indexToRemove1 = inv.findIndex((object) => object.id === indexToRemove);
-        // Remove the object at the specified index
-        console.log(indexToRemove)
-        inv.splice(indexToRemove1, 1);
-        console.log('Object Droped.');
-        // Call the function to update the inventory display
-        // updateInventoryDisplay();
-        const inventory = new Inventory({
+ let hasIngredient1 = false;
+       inv.forEach((object) => {
   
-            onComplete: () => console.log('closed')
-        });
-        inventory.init(document.querySelector(".game-container"));
-   
-}
+       if (object.id === item.id) {
+           hasIngredient1 = true;
+           console.log(object.instanceId)
+           newItem= object;
+       }
+  
+  }) 
+  
+  if( hasIngredient1 === false){
+const itemBox = uiStack.find(ui => ui instanceof ItemBox);
 
+
+    if (itemBox) itemBox.done();
+  }else{
+        const itemBox = new ItemBox({
+        id: newItem.id,
+        instanceId: newItem.instanceId,
+        price: newItem.price,
+        src: newItem.src,
+        item: newItem,
+        onComplete: () => console.log('closed')
+    });
+    itemBox.init(document.querySelector(".game-container"));
+  }
+
+}

@@ -1,13 +1,84 @@
 .TextMessage {
     position: absolute;
-    left:0;
-    right:0;
-    bottom:0;
-    height:140px;
-    padding:4px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 140px;
+    padding: 4px;
     background: var(--menu-background);
     border-top: 1px solid var(--menu-border-color);
     color: var(--menu-font-color);
+
+}
+.TextMessage2 {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 140px;
+    padding: 4px;
+    background: var(--menu-background);
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+
+    display: flex;
+    gap: 0;
+}
+.TextBox{
+     position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+    width:330px;
+    height:260px;
+   
+
+    background: var(--menu-background);
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+    background: rgb(249, 225, 186);
+    font-family:
+    "KaiTi",
+    "STKaiti",
+    serif;
+        display: flex;
+    justify-content: center; /* centro horizontal */
+    align-items: flex-start; /* topo vertical */
+     line-height: 1.8;
+
+    
+
+   
+}
+.TextMessageFrame {
+
+    left: 3px;
+    right: 0;
+    bottom: 0;
+    height: 132px;
+    width: 132Px;
+    padding: 4px;
+    background: chocolate;
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+
+    display: flex;
+    gap: 0;
+}
+.TextMessageFoto {
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 122px;
+    width: 122Px;
+    background: var(--menu-background);
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+
+    display: flex;
+    gap: 0;
 }
 .TextMessage_p {
     margin:10px;
@@ -26,4 +97,28 @@
     position: absolute;
     right: 6px;
     bottom: 0;
+}
+
+
+.quest_button {
+    margin: 0;
+    font-size: 16px;
+    padding: 2px;
+    background: none;
+    border:0;
+    font-family: inherit;
+    cursor: pointer;
+      display: flex;
+      flex-direction: column;
+
+}
+.quest_button span {
+  background-color: rgba(255, 235, 59, 0.8); /* amarelo */
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+/* quando bool = true */
+.quest_button.active span {
+  background-color: rgba(76, 175, 80, 0.8); /* verde */
 }

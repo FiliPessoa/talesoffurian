@@ -3,6 +3,7 @@ class Pescaria {
         this.text = text;
         this.onComplete = onComplete;
         this.element = null;
+        this.hotkey = "Pescar (P)";
     }
 
     createElement() {
@@ -10,15 +11,7 @@ class Pescaria {
         this.element.classList.add("Fish");
 
         this.element.innerHTML = `
-        <div class="center">
-            <div class="menu1">
-                <button class="nome">nome</button>
-                <button id="nome" class="nome">nome</button>
-                <button class="preco">preco</button>
-                <button id="preco" class="preco">preco</button>
-                <button id="tipo" class="tipo">tipo</button>
-            </div>
-        </div>
+     
 
         <div class="frame">
             <div class="peixe">
@@ -34,24 +27,65 @@ class Pescaria {
         const pescarButton = this.element.querySelector('.pescar');
         pescarButton.addEventListener('click', displayRandomImage);
 
+
+         let inventory = uiStack.find(ui => ui instanceof Inventory);
+
+if (inventory) {
+    inventory.done();
+} 
         // If you had a KeyPressListener, include its initialization here as you had before.
-        this.actionListener = new KeyPressListener("Enter", () => {
-            this.actionListener.unbind();
-            this.done();
-         })
-          this.actionListener = new KeyPressListener("KeyP", () => {
+       this.enterListener = new KeyPressListener("Enter", () => {
+    if (getTopUI() !== this) return;
+
+    this.enterListener.unbind();
+    this.done();
+});
+          this.pListener = new KeyPressListener("KeyP", () => {
              displayRandomImage()
           })
     }
 
-    done() {
-        this.element.remove();
-        this.onComplete();
+
+      confirm(){
+        displayRandomImage()
     }
+
+   done() {
+    if (!this.element) return;
+
+    if (this.enterListener) this.enterListener.unbind();
+    if (this.pListener) this.pListener.unbind();
+
+    this.element.remove();
+    this.element = null;
+      while (uiStack.length > 0) {
+        const ui = uiStack.pop();
+        if (ui && typeof ui.done === "function") {
+            ui.done();
+        }
+    }
+    removeUI(this); // 🔥 remove da stack
+
+    if (this.onComplete) this.onComplete();
+
+    console.log("STACK:", uiStack.map(ui => ui.constructor.name));
+
+
+       if(quest1Progress1==true && mission1Complete == false){
+                      const quest1 = new QuestAprendendoAPescar({})
+                      quest1.init( document.querySelector(".game-container"));
+                       const eny = uiStack.find(ui => ui instanceof Inventory);
+    if (eny) eny.done();
+                }
+                
+}
 
     init(container) {
         this.createElement();
         container.appendChild(this.element);
+        pushUI(this); // 🔥 adiciona na stack
+         acccct.textContent = `${this.hotkey}`;
+
     }
 }
 function displayRandomImage2() {
@@ -64,6 +98,8 @@ function displayRandomImage2() {
 
 
 function displayRandomImage() {
+    firstLvl =0;
+    secondLvl =0;
     hasMinhoca = false;
     hasFruta = false;
     hasPeixe1 = false;
@@ -71,14 +107,65 @@ function displayRandomImage() {
     hasPeixe5 = false;
     const uniqueSpritePaths = [...new Set([
         '/image/peixe/peixe1.png',
-        '/image/peixe/peixe5.png',
-        '/image/peixe/peixe10.png',
-        '/image/peixe/peixe25.png',
-        '/image/peixe/peixe50.png',
-        '/image/peixe/peixe100.png',
-        '/image/peixe/peixe200.png',
-        '/image/peixe/peixe500.png',
+          '/image/peixe/peixe1.png',
+          '/image/peixe/peixe1.png',
+          '/image/peixe/peixe1.png',
+          '/image/peixe/peixe1.png',
+          '/image/peixe/peixe1.png',
+          '/image/peixe/peixe1.png',
+          '/image/peixe/peixe1.png',
+          '/image/peixe/peixe1.png',
+          '/image/peixe/peixe1.png',
+          '/image/peixe/peixe5.png',
+          '/image/peixe/peixe5.png',
+          '/image/peixe/peixe5.png',
+          '/image/peixe/peixe5.png',
+          '/image/peixe/peixe5.png',
+          '/image/peixe/peixe5.png',
+          '/image/peixe/peixe5.png',
+          '/image/peixe/peixe5.png',
+          '/image/peixe/peixe10.png',
+          '/image/peixe/peixe10.png',
+          '/image/peixe/peixe10.png',
+          '/image/peixe/peixe10.png',
+          '/image/peixe/peixe10.png',
+          '/image/peixe/peixe10.png',
+          '/image/peixe/peixe10.png',
+          '/image/peixe/peixe10.png',
+          '/image/peixe/peixe25.png',
+          '/image/peixe/peixe25.png',
+          '/image/peixe/peixe25.png',
+          '/image/peixe/peixe25.png',
+          '/image/peixe/peixe25.png',
+          '/image/peixe/peixe25.png',
+          '/image/peixe/peixe25.png',
+          '/image/peixe/peixe25.png',
+          '/image/peixe/peixe50.png',
+          '/image/peixe/peixe50.png',
+          '/image/peixe/peixe50.png',
+          '/image/peixe/peixe50.png',
+          '/image/peixe/peixe50.png',
+          '/image/peixe/peixe50.png',
+          '/image/peixe/peixe50.png',
+          '/image/peixe/peixe100.png',
+          '/image/peixe/peixe100.png',
+          '/image/peixe/peixe100.png',
+          '/image/peixe/peixe100.png',
+          '/image/peixe/peixe200.png',
+          '/image/peixe/peixe200.png',
+          '/image/peixe/peixe200.png',
+          '/image/peixe/peixe500.png',
     ])];
+    // const uniqueSpritePaths = [...new Set([
+    //     '/image/peixe/peixe1.png',
+    //     '/image/peixe/peixe5.png',
+    //     '/image/peixe/peixe10.png',
+    //     '/image/peixe/peixe25.png',
+    //     '/image/peixe/peixe50.png',
+    //     '/image/peixe/peixe100.png',
+    //     '/image/peixe/peixe200.png',
+    //     '/image/peixe/peixe500.png',
+    // ])];
            const peixes = [
           '/image/peixe/peixe1.png',
           '/image/peixe/peixe1.png',
@@ -90,12 +177,6 @@ function displayRandomImage() {
           '/image/peixe/peixe1.png',
           '/image/peixe/peixe1.png',
           '/image/peixe/peixe1.png',
-          '/image/peixe/peixe1.png',
-          '/image/peixe/peixe5.png',
-          '/image/peixe/peixe5.png',
-          '/image/peixe/peixe5.png',
-          '/image/peixe/peixe5.png',
-          '/image/peixe/peixe5.png',
           '/image/peixe/peixe5.png',
           '/image/peixe/peixe5.png',
           '/image/peixe/peixe5.png',
@@ -112,11 +193,6 @@ function displayRandomImage() {
           '/image/peixe/peixe10.png',
           '/image/peixe/peixe10.png',
           '/image/peixe/peixe10.png',
-          '/image/peixe/peixe10.png',
-          '/image/peixe/peixe10.png',
-          '/image/peixe/peixe10.png',
-          '/image/peixe/peixe10.png',
-          '/image/peixe/peixe25.png',
           '/image/peixe/peixe25.png',
           '/image/peixe/peixe25.png',
           '/image/peixe/peixe25.png',
@@ -131,17 +207,24 @@ function displayRandomImage() {
           '/image/peixe/peixe50.png',
           '/image/peixe/peixe50.png',
           '/image/peixe/peixe50.png',
-          '/image/peixe/peix100.png',
-          '/image/peixe/peix100.png',
-          '/image/peixe/peix100.png',
-          '/image/peixe/peix100.png',
-          '/image/peixe/peix100.png',
+          '/image/peixe/peixe50.png',
+          '/image/peixe/peixe100.png',
+          '/image/peixe/peixe100.png',
+          '/image/peixe/peixe100.png',
+          '/image/peixe/peixe100.png',
           '/image/peixe/peixe200.png',
           '/image/peixe/peixe200.png',
           '/image/peixe/peixe200.png',
           '/image/peixe/peixe500.png',
                 ]
-    
+
+
+const logDiv = document.querySelector('.fishlog');
+                 logDiv.style.fontFamily = 'Arial, sans-serif'; // Change this to your desired font
+                logDiv.style.fontSize = '16px'; // Change this to your desired font size
+                 logDiv.style.textAlign = 'center'; // Center-align the text
+                logDiv.style.color = 'black'; // Change this to your desired font color
+             
     // Create Fish objects using unique sprite paths
     const fishObjects = uniqueSpritePaths.map(path => new Fish({
         src: path,
@@ -165,23 +248,25 @@ function displayRandomImage() {
 
     randomImage.src = randomImageURL;
 
-
+    if (stamina>0){
 
     console.log("Lançou a Isca");  
-    setTimeout(5000);
+    logDiv.textContent="Lançou a Isca";
+   
     console.log(randomFish.price);  
-    setTimeout(5000);
-    if(inv.length > 13){
+  
+    if(inv.length > invMax+1){
         
              
         const textM = new TextMessage({
             text: 'Inventory Full',
             onComplete: () => resolve()
         })
- 
-       
+    textM.init(document.querySelector(".game-container"))
     }
     else{
+        console.log(isfishinglvl5)
+        firstLvl =fishinglvl;
         if (randomFish.price==1){
             inv.forEach((object) => {
                 if (object.id === 'minhoca') {
@@ -191,11 +276,17 @@ function displayRandomImage() {
             const indexOfWorm = inv.findIndex((object) => object.id === 'minhoca');
             iscaNoAnzol(indexOfWorm);
             inv.push(new Peixe1())
+             saveInventory() 
             updateFishingxp(10)
+            showFloatText("+10 Xp de Pesca", 400, 100, "rgb(97, 218, 75)");
+            // saveInventory(inv)
             console.log("Peixe Pescado")
+            logDiv.textContent="Peixe Pescado";
                 }else{
                    
                     console.log("Peixe Escapou")
+                    randomImage.src = " /image/peixe/sempeixe.png";
+                    logDiv.textContent="Peixe Escapou";
                 }
             
             
@@ -205,15 +296,20 @@ function displayRandomImage() {
                 if (object.id === 'fruto1') {
                     hasFruta = true;
                 }})
-                if (hasFruta == true){
+                if (hasFruta == true && fishinglvl >= 5){
             const indexOfFruta = inv.findIndex((object) => object.id === 'fruto1');
             iscaNoAnzol(indexOfFruta);
             inv.push(new Peixe5())
             console.log("Peixe Pescado")
-            updateFishingxp(20)
+            logDiv.textContent="Peixe Pescado";
+             saveInventory() 
+            updateFishingxp(10)
+            showFloatText("+10 Xp de Pesca", 400, 100, "rgb(97, 218, 75)");
                 }else{
                    
                     console.log("Peixe Escapou")
+                    randomImage.src = " /image/peixe/sempeixe.png";
+                    logDiv.textContent="Peixe Escapou";
                 }
             
         }
@@ -222,15 +318,20 @@ function displayRandomImage() {
                 if (object.id === 'peixe1') {
                     hasPeixe1 = true;
                 }})
-                if (hasPeixe1 == true){
+                if (hasPeixe1 == true && fishinglvl >= 10){
             const indexOfPeixe1 = inv.findIndex((object) => object.id === 'peixe1');
             iscaNoAnzol(indexOfPeixe1);
             inv.push(new Peixe10())
             console.log("Peixe Pescado")
-            updateFishingxp(30)
+            logDiv.textContent="Peixe Pescado";
+             saveInventory() 
+            updateFishingxp(15)
+            showFloatText("+15 Xp de Pesca", 400, 100, "rgb(97, 218, 75)");
                 }else{
                    
                     console.log("Peixe Escapou")
+                    randomImage.src = " /image/peixe/sempeixe.png";
+                    logDiv.textContent="Peixe Escapou";
                 }
             
         }
@@ -239,15 +340,20 @@ function displayRandomImage() {
                 if (object.id === 'peixe1') {
                     hasPeixe1 = true;
                 }})
-                if (hasPeixe1 == true){
+                if (hasPeixe1 == true&& fishinglvl >= 15){
             const indexOfPeixe1 = inv.findIndex((object) => object.id === 'peixe1');
             iscaNoAnzol(indexOfPeixe1);
             inv.push(new Peixe25())
             console.log("Peixe Pescado")
-            updateFishingxp(40)
+            logDiv.textContent="Peixe Pescado";
+             saveInventory() 
+            updateFishingxp(15)
+            showFloatText("+15 Xp de Pesca", 400, 100, "rgb(97, 218, 75)");
                 }else{
                    
                     console.log("Peixe Escapou")
+                    randomImage.src = " /image/peixe/sempeixe.png";
+                    logDiv.textContent="Peixe Escapou";
                 }
             
         }
@@ -256,15 +362,20 @@ function displayRandomImage() {
                 if (object.id === 'minhoca') {
                     hasMinhoca = true;
                 }})
-                if (hasMinhoca == true){
+                if (hasMinhoca == true&& fishinglvl >= 20){
             const indexOfWorm = inv.findIndex((object) => object.id === 'minhoca');
             iscaNoAnzol(indexOfWorm);
             inv.push(new Peixe50())
             console.log("Peixe Pescado")
-            updateFishingxp(60)
+            logDiv.textContent="Peixe Pescado";
+             saveInventory() 
+            updateFishingxp(20)
+            showFloatText("+20 Xp de Pesca", 400, 100, "rgb(97, 218, 75)");
                 }else{
                    
                     console.log("Peixe Escapou")
+                    randomImage.src = " /image/peixe/sempeixe.png";
+                    logDiv.textContent="Peixe Escapou";
                 }
             
         }
@@ -273,15 +384,20 @@ function displayRandomImage() {
                 if (object.id === 'peixe50') {
                     hasPeixe50 = true;
                 }})
-                if (hasPeixe50 == true){
+                if (hasPeixe50 == true&& fishinglvl >= 30){
             const indexOfPeixe50 = inv.findIndex((object) => object.id === 'peixe50');
             iscaNoAnzol(indexOfPeixe50);
             inv.push(new Peixe100())
             console.log("Peixe Pescado")
-            updateFishingxp(70)
+            logDiv.textContent="Peixe Pescado";
+             saveInventory() 
+            updateFishingxp(20)
+            showFloatText("+20 Xp de Pesca", 400, 100, "rgb(97, 218, 75)");
                 }else{
                    
                     console.log("Peixe Escapou")
+                    randomImage.src = " /image/peixe/sempeixe.png";
+                    logDiv.textContent="Peixe Escapou";
                 }
             
         }
@@ -290,15 +406,20 @@ function displayRandomImage() {
                 if (object.id === 'peixe50') {
                     hasPeixe50 = true;
                 }})
-                if (hasPeixe50 == true){
+                if (hasPeixe50 == true&& fishinglvl >= 40){
             const indexOfPeixe50 = inv.findIndex((object) => object.id === 'peixe50');
             iscaNoAnzol(indexOfPeixe50);
             inv.push(new Peixe200())
             console.log("Peixe Pescado")
-            updateFishingxp(80)
+            logDiv.textContent="Peixe Pescado";
+             saveInventory() 
+            updateFishingxp(25)
+            showFloatText("+25 Xp de Pesca", 400, 100, "rgb(97, 218, 75)");
                 }else{
                    
                     console.log("Peixe Escapou")
+                    randomImage.src = " /image/peixe/sempeixe.png";
+                    logDiv.textContent="Peixe Escapou";
                 }
             
         }
@@ -307,20 +428,26 @@ function displayRandomImage() {
                 if (object.id === 'peixe5') {
                     hasPeixe5 = true;
                 }})
-                if (hasPeixe5 == true){
+                if (hasPeixe5 == true&& fishinglvl >= 50){
             const indexOfPeixe5 = inv.findIndex((object) => object.id === 'peixe5');
             iscaNoAnzol(indexOfPeixe5);
             inv.push(new Peixe500())
             console.log("Peixe Pescado")
-            updateFishingxp(100)
+            logDiv.textContent="Peixe Pescado";
+            updateFishingxp(50)
+            showFloatText("+50 Xp de Pesca", 400, 100, "rgb(97, 218, 75)");
+            saveInventory() 
                 }else{
                    
                     console.log("Peixe Escapou")
+                    randomImage.src = " /image/peixe/sempeixe.png";
+                   logDiv.textContent="Peixe Escapou";
                 }
             
         } 
         updateStamina(-15)
-        captureConsoleLogs();
+        showFloatText("-15 de Stamina", 100, 100, "white");
+        
        
 //         setTimeout('', 5000);
 //    inv.push(new Fish({
@@ -330,17 +457,107 @@ function displayRandomImage() {
 // const indexOfWorm = inv.findIndex((object) => object.id === 'minhoca');
 
 // iscaNoAnzol(indexOfWorm);
-  
+secondLvl =fishinglvl;
+
+
     
 }
-const inventory = new FishingInventory({
-    // id: itemList.id,
-    // price: itemList.price,
-    // src: itemList.src,
-  
-    onComplete: () => console.log('closed')
-});
-inventory.init(document.querySelector(".game-container"));
+
+const alreadyOpen = uiStack.some(ui => ui instanceof FishingInventory);
+if (!alreadyOpen) {
+    const inventory = new FishingInventory({
+        onComplete: () => console.log('closed')
+    });
+    inventory.init(document.querySelector(".game-container"));
+}
+    const inventarioFishing = uiStack.find(ui => ui instanceof FishingInventory);
+
+if (inventarioFishing) inventarioFishing.refresh();
+
+
+if(firstLvl!=secondLvl){
+
+    if(firstLvl!=secondLvl && fishinglvl==5){
+         const manualFishing2 = new TextMessageWImage({
+          text:"Para Descobrir a isca usada para pescar o Peixe 5 entre no menu do Level de Pesca em: Lvl5 - Peixe 5",
+          src:'image/misc/1.png',
+          onComplete: () => console.log('closed')
+      })
+      manualFishing2.init( document.querySelector(".game-container"));
+       const manualFishing = new TextMessageWImage({
+          text:"Agora Você Pode Pescar o Peixe 5",
+          src:'image/peixe/peixe5.png',
+          onComplete: () => console.log('closed')
+      })
+      manualFishing.init( document.querySelector(".game-container"));
+}
+if(firstLvl!=secondLvl && fishinglvl==10){
+   const manualFishing = new TextMessageWImage({
+          text:"Agora Você Pode Pescar o Peixe 10",
+          src:'image/peixe/peixe10.png',
+          onComplete: () => console.log('closed')
+      })
+      manualFishing.init( document.querySelector(".game-container"));
+}
+if(firstLvl!=secondLvl && fishinglvl==25){
+     const manualFishing = new TextMessageWImage({
+          text:"Agora Você Pode Pescar o Peixe 25",
+          src:'image/peixe/peixe25.png',
+          onComplete: () => console.log('closed')
+      })
+      manualFishing.init( document.querySelector(".game-container"));
+}
+if(firstLvl!=secondLvl && fishinglvl==50){
+    const manualFishing = new TextMessageWImage({
+          text:"Agora Você Pode Pescar o Peixe 50",
+          src:'image/peixe/peixe50.png',
+          onComplete: () => console.log('closed')
+      })
+      manualFishing.init( document.querySelector(".game-container"));
+}
+if(firstLvl!=secondLvl && fishinglvl==100){
+     const manualFishing = new TextMessageWImage({
+          text:"Agora Você Pode Pescar o Peixe 100",
+          src:'image/peixe/peixe100.png',
+          onComplete: () => console.log('closed')
+      })
+      manualFishing.init( document.querySelector(".game-container"));
+}
+if(firstLvl!=secondLvl && fishinglvl==200){
+     const manualFishing = new TextMessageWImage({
+          text:"Agora Você Pode Pescar o Peixe 200",
+          src:'image/peixe/peixe200.png',
+          onComplete: () => console.log('closed')
+      })
+      manualFishing.init( document.querySelector(".game-container"));
+}
+if(firstLvl!=secondLvl && fishinglvl==500){
+    const manualFishing = new TextMessageWImage({
+          text:"Agora Você Pode Pescar o Peixe 500",
+          src:'image/peixe/peixe500.png',
+          onComplete: () => console.log('closed')
+      })
+      manualFishing.init( document.querySelector(".game-container"));
+}
+    
+
+    const nextLvl = new TextMessage({
+        text:  "Congratulations you are now level "+fishinglvl+" in fishing",
+        onComplete: () => resolve()
+    })
+    nextLvl.init(document.querySelector(".game-container"))
+
+
+
+}
+
+        }else{
+            console.log("Eat Something")
+            logDiv.textContent="Se Alimente"
+            randomImage.src = " /image/ingredients/fruto.png";
+            quest1Progress1 = true;
+            localStorage.setItem('quest1Progress1', quest1Progress1);
+        }
         }
 
         function iscaNoAnzol(indexToRemove) {
@@ -361,6 +578,7 @@ inventory.init(document.querySelector(".game-container"));
       
             }
         }
+        /*
         function captureConsoleLogs() {
             const logDivs = document.getElementsByClassName('fishlog');
         
@@ -402,7 +620,7 @@ inventory.init(document.querySelector(".game-container"));
                 originalConsoleLog.apply(console, arguments);
             };
         }
-
+*/
 
         setTimeout(function() {
             // Code to be executed after 5 seconds

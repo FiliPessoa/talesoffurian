@@ -10,6 +10,11 @@ class GameObject {
         this.width = config.width || 18;
         this.left = config.left ||700;
         this.top = config.top ||52;
+
+         this.frameAdjustX = config.frameAdjustX || 0;
+         this.frameAdjustY = config.frameAdjustY || 0;
+
+
         
         
         this.direction = config.direction || "down";
@@ -29,7 +34,7 @@ class GameObject {
     mount(map){
         console.log("mounting...")
         this.isMounted = true;
-        map.addWall(this.x,this.y);
+       // map.addWall(this.x,this.y);
 
         setTimeout(() => {
             this.doBehaviorEvent(map);

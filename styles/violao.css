@@ -1,0 +1,225 @@
+.chord-palette button {
+  margin:2px;
+  padding:4px 6px;
+}
+
+.sequence-container {
+  flex:1;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  overflow-x:auto;
+  background: #222;
+  padding:2px;
+  border-radius:4px;
+    min-height:44px; /* 👈 chave */
+}
+
+
+
+.sequence-container .chord-block {
+  min-width:30px;
+  height:40px;
+  background:#444;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:3px;
+  cursor:pointer;
+  user-select:none;
+}
+
+.chord-block {
+  transition: all 0.1s linear;
+}
+
+.chord-block.playing {
+  outline: 3px solid white;
+  box-shadow: 0 0 12px white;
+  transform: scale(1.1);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap; /* quebra linha se faltar espaço */
+}
+
+.chord1 {
+  display:flex;
+  align-items:center;
+  width:45px;
+  background-color: rgb(236,216,40)
+     
+}  
+.chord2 {
+  display:flex;
+  align-items:center;
+  width:45px;
+  background-color: rgb(246,144,19)
+}  
+.chord3 {
+  display:flex;
+  align-items:center;
+  width:45px;
+  background-color: rgb(143,85,219)
+}  
+.chord4 {
+  display:flex;
+  align-items:center;
+  width:45px;
+  background-color: rgb(44,188,75)
+}  
+.chord5 {
+  display:flex;
+  align-items:center;
+  width:45px;
+  background-color: rgb(229,63,63)
+}  
+.chord6 {
+  display:flex;
+  align-items:center;
+  width:45px;
+  background-color: rgb(34,113,216)
+}  
+
+.microscreen{
+    width:100px;
+    height:25px;
+    border: 1px solid  #404b69;
+    background-color: rgb(84, 204, 213);
+    
+
+}
+.spacio{
+    width:22px;
+      height:4px;
+
+}
+.spacio2{
+      height:4px;
+      background-color: #222;
+      margin-top: 4px;
+      margin-bottom: 4px;
+
+}
+.spacio3{
+    width:15px;
+
+}
+
+.less1{
+    width:25px;
+    height:25px;
+    background-color: rgb(136, 136, 136);
+    border-radius: 25px;
+
+}
+
+.plus1{
+    width:25px;
+    height:25px;
+    background-color: rgb(136, 136, 136);
+    border-radius: 25px;
+
+}
+
+.selectTom{
+    width:142px;
+    height:35px;
+    background-color: rgb(231, 224, 208);
+    font-size: 40;
+
+}
+.selectTomDiv{
+   position: fixed;      /* Fica fixo na tela */
+    width:284px;
+    height:35px;
+    display: flex;
+    flex-direction: row;
+    font-size: 40;
+
+}
+.chord-text.playing {
+  border: 2px solid #fff;
+  transition: 0.2s;
+}
+
+#sequencerWrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 88px; /* limite antes de scroll */
+  border-radius: 6px;
+  overflow-x: auto;
+  overflow-y: auto;
+
+  /* ⭐ ADICIONAR */
+  align-items: flex-start; /* impede stretch estranho */
+  white-space: nowrap;     /* força expansão horizontal */
+}
+.Cifra{
+    position: absolute;
+    right:10;
+    left: 10;
+    bottom: 0;
+    height:384px;
+    width:300px;
+
+    background: var(--menu-background);
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+    background: rgb(219, 205, 185);
+
+    overflow-y: auto;
+}
+
+
+
+.sequence-container1 {
+  flex:1;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  background: #222;
+  padding:2px;
+  border-radius:4px;
+  min-height:44px;
+
+  /* ⭐ ESSENCIAL */
+  min-width: 590px;     /* largura mínima = container */
+  width: max-content;  /* pode crescer além */
+  flex-wrap: nowrap;
+}
+
+.measure-divider {
+  width: 2px;
+  height: 28px;
+  background: rgba(255,255,255,0.15);
+  margin: 0 6px;
+  flex-shrink: 0;
+}
+
+.sequence-container1 .beat-block {
+   height:100%;
+  background:#444;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:3px;
+  cursor:pointer;
+  user-select:none;
+  flex:0 0 auto; /* 👈 só adiciona isso */
+}
+
+.sequence-container1.active {
+  outline: 2px solid #4caf50;
+}
+
+
+.littleSpace {
+  height:5px;
+}

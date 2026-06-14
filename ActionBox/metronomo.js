@@ -3,6 +3,7 @@ class Metronomo{
         this.text = text;
         this.onComplete = onComplete;
         this.element = null;
+        this.blocksGameplay = true;
     }
     createElement() {
         this.element = document.createElement("div");
@@ -168,26 +169,30 @@ bum.addEventListener('click', function(){
         const chocalho1 = new Audio("/sounds/drums/tchi.wav");
         const chocalho2 = new Audio("/sounds/drums/ti.wav");
         
-        
+         let inventory = uiStack.find(ui => ui instanceof Inventory);
+
+if (inventory) {
+    inventory.done();
+} 
  
         
-        this.actionListener = new KeyPressListener("Enter", () => {
-           this.actionListener.unbind();
-           this.done();
+        this.enterListener = new KeyPressListener("Enter", () => {
+               if (getTopUI() !== this) return;
+    this.done();
         })
-        this.actionListener = new KeyPressListener("KeyA", () => {
+        this.aListener = new KeyPressListener("KeyA", () => {
             bum.currentTime = 0;
             bum.play();  
          })
-         this.actionListener = new KeyPressListener("KeyS", () => {
+         this.sListener = new KeyPressListener("KeyS", () => {
             pa.currentTime = 0;
             pa.play();  
          })
-         this.actionListener = new KeyPressListener("KeyK", () => {
+         this.kListener = new KeyPressListener("KeyK", () => {
             chocalho1.currentTime = 0;
             chocalho1.play();  
          })
-         this.actionListener = new KeyPressListener("KeyL", () => {
+         this.lListener = new KeyPressListener("KeyL", () => {
             chocalho2.currentTime = 0;
             chocalho2.play();   
          })
@@ -195,13 +200,28 @@ bum.addEventListener('click', function(){
          updateMusicxp(15)
          updateStamina(-15)
     }
-    done() {
-        this.element.remove();
-        this.onComplete();
+   done() {
+    // 🔒 evita rodar duas vezes
+    if (!this.element) return;
 
-    
+    // 🔥 desbind dos listeners
+    if (this.enterListener) this.enterListener.unbind();
+    if (this.aListener) this.aListener.unbind();
+    if (this.sListener) this.sListener.unbind();
+    if (this.kListener) this.kListener.unbind();
+    if (this.lListener) this.lListener.unbind();
+                       
+    // 🔥 remove do DOM
+    this.element.remove();
+    this.element = null;
 
-    }
+    // 🔥 remove ESTA instância da stack (não o topo)
+    removeUI(this);
+
+    if (this.onComplete) this.onComplete();
+
+   // console.log("STACK:", uiStack.map(ui => ui.constructor.name));
+}
 
     
  
@@ -209,7 +229,7 @@ bum.addEventListener('click', function(){
     init(container) {
         this.createElement();
         container.appendChild(this.element)
-       
+        pushUI(this);
     }
 }
 //rgb(67, 153, 80);

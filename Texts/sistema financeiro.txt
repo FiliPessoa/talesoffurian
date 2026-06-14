@@ -1,0 +1,16 @@
+o sistema financeiro vai ser dividido em 3 Instituições
+O Liquidity Pool, o Tesouro e o Banco Virtual
+O Banco com a liquidity pool em dinheiro Real ou drex das moedas em posse dos users.
+Esse banco vai ficar numa poupança ou cdb rendendo conforme a selic
+O Banco com o tesouro do banco virtual vai abrigar o dinheiro Real ou drex que lastreia o dinheiro do banco virtual
+este dinheiro pode ser movimentado em investimentos que façam o dinheiro render, de forma diversificada e responsavel, 
+tendo em mente a sua função de abastecer o liquidity pool em caso de necessidade
+O Banco Virtual vai abrigar as moedas disponiveis para os jogadores comprarem dentro do jogo
+
+é importante que os processos de transação entre o liquidity pool e o tesouro sejam automatizados e instantaneos
+
+A Moeda vai ser uma stabecoin Magicoin, boa para que a pessoa tenha a garantia e segurança de deixar o dinheiro em 
+magicoin, mas havera tambem a experiencia volatil do nft com os itens de colecionador. Este tipo de item após ser 
+comprado do banco so podera ser vendido para outros usuarios.
+
+

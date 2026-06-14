@@ -53,14 +53,34 @@ class InventarioPersonagem{
    
     }
    
-  
-    done() {
-        this.element.remove();
-        this.onComplete();
+    confirm(){
+        
     }
+  
+     done() {
+    // 🔒 evita rodar duas vezes
+    if (!this.element) return;
+
+    // 🔥 desbind dos listeners
+    if (this.actionListener) this.actionListener.unbind();
+
+    // 🔥 remove do DOM
+    this.element.remove();
+    this.element = null;
+
+    // 🔥 remove ESTA instância da stack (não o topo)
+    removeUI(this);
+
+    if (this.onComplete) this.onComplete();
+
+   // console.log("STACK:", uiStack.map(ui => ui.constructor.name));
+}
+ 
+ 
 
     init(container) {
         this.createElement();
         container.appendChild(this.element);
+          pushUI(this);
     }
 }

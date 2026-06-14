@@ -1,4 +1,5 @@
 let estoque = [];
+let inventoryObject = [];
 let selectEstoque = 0;
 
 function updateEstoque(newEstoqueSelected) {
@@ -9,10 +10,11 @@ function updateEstoque(newEstoqueSelected) {
 class BuyBox {
     constructor({ id, price, src, i, onComplete }) {
         this.id = id;
-        this.price = price;
+        this.price = price * modificarDeCompra;
         this.src = src;
         this.onComplete = onComplete;
         this.element = null;
+        this.hotkey = "U";
     }
 
     createElement() {
@@ -35,29 +37,62 @@ class BuyBox {
         });
 
         this.element.querySelector(".butao2").addEventListener("click", () => {
-            close();
+               if (getTopUI() !== this) return;
+    this.done();
         });
 
+        this.actionuListener = new KeyPressListener("KeyU", () => {
+ buy2(this.id);
+        })
+
         this.actionListener = new KeyPressListener("Enter", () => {
-            this.actionListener.unbind();
-            this.done();
+               if (getTopUI() !== this) return;
+    this.done();
         });
+            let bb = uiStack.find(ui => ui instanceof BuyBox);
+
+if (bb) {
+    bb.done();
+} 
     }
 
  
+confirm(){
+     buy2(this.id);
+}
+     done() {
+    // 🔒 evita rodar duas vezes
+    if (!this.element) return;
 
-    done() {
-        this.element.remove();
-        this.onComplete();
-    }
+    // 🔥 desbind dos listeners
+    if (this.actionListener) this.actionListener.unbind();
+
+    // 🔥 remove do DOM
+    this.element.remove();
+    this.element = null;
+
+    // 🔥 remove ESTA instância da stack (não o topo)
+    removeUI(this);
+
+    if (this.onComplete) this.onComplete();
+
+   // console.log("STACK:", uiStack.map(ui => ui.constructor.name));
+}
 
     init(container) {
         this.createElement();
         container.appendChild(this.element);
+        pushUI(this);
+        acccct.textContent = `Fazer Ação (${this.hotkey})`;
     }
 }
 
 function buy2(indexOfObjectToRemove) {
+
+
+    const ony = uiStack.find(ui => ui instanceof LegendaryBox);
+    if (ony) ony.done();
+    
     console.log(indexOfObjectToRemove)
     hasMoney=false;
     removedOne=false;
@@ -76,6 +111,12 @@ function buy2(indexOfObjectToRemove) {
      if(totalAmount2>=precio){
         console.log(totalAmount2)
      inv.push(estoque[indexToRemove3]);
+
+     console.log(indexOfObjectToRemove)
+     console.log(quest5Progress1)
+     console.log(quest5Progress2)
+     
+     showFloatText(`+$${precio}`, 450, 200, "rgb(255, 100, 100)");
      console.log('added item');
      inv = inv.filter(object => {
         if (object.id === "moeda" && !removedOne) {
@@ -84,18 +125,45 @@ function buy2(indexOfObjectToRemove) {
         }
         return true; // Keep all other items in the array
       });
-      inv.push( new Moeda(totalAmount-precio));
-     updateTotalAmount(totalAmount-precio)
-     console.log(`Sold object for ${precio} Moeda(s). Current Moeda amount: ${totalAmount}`);
+      inv.push( new Moeda(totalAmount2-precio));
+     updateTotalAmount(totalAmount2-precio)
+     console.log(`Sold object for ${precio} Moeda(s). Current Moeda amount: ${totalAmount2}`);
      const troco = inv.findIndex((object) => object.id === "moeda");
+        saveInventory() 
+
+        
+
+         const eny = uiStack.find(ui => ui instanceof BuyBox);
+    if (eny) eny.done();
+      
+
+        if(mission5Complete == true){
+                const uty = uiStack.find(ui => ui instanceof ItemBox);
+    if (uty) uty.done();
+            
      const itemBox = new ItemBox({
         id: inv[troco].id,
         price: inv[troco].price,
         src: inv[troco].sprite.image.src,
+        item: inv[troco],
       
         onComplete: () => console.log('closed')
     });
-    itemBox.init(document.querySelector(".game-container"));}
+
+   itemBox.init(document.querySelector(".game-container"));
+}
+
+ if(indexOfObjectToRemove == "violao" && quest5Progress2 == false && mission5Complete == false){
+    quest5Progress2 = true
+      localStorage.setItem('quest5Progress2', quest5Progress2);
+        const quest1 = new QuestComprarViolao({})
+                      quest1.init( document.querySelector(".game-container"));
+        }
+  console.log(estoque)
+          
+
+}
+    
 
      else{
          const textMessage = new TextMessageMinima({
@@ -118,8 +186,8 @@ function buy2(indexOfObjectToRemove) {
             onComplete: () => console.log('closed')
         });
         buyBox.init(document.querySelector(".game-container"));
-    
-    
-    
+
+        
     }
+
     

@@ -10,6 +10,395 @@
     color: var(--menu-font-color);
     background: rgb(210, 159, 83);
 
+      display: flex;
+    flex-wrap: wrap;        /* ⭐ ESSENCIAL */
+    overflow-y: auto;       /* scroll vertical */
+    overflow-x: hidden;     /* evita scroll horizontal */
+
+
+}
+
+.ManualFishingHalf{
+     position: absolute;
+  top: 50%;
+  left: 75%;
+  transform: translate(-50%, -50%);
+  margin-top: 25px;
+  
+    width:125px;
+    height:196px;
+   
+
+    background: var(--menu-background);
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+    background: rgb(214, 161, 77);
+
+   
+}
+.ManualFishingHalf1{
+     position: absolute;
+  top: 50%;
+  left: 25%;
+  transform: translate(-50%, -50%);
+  margin-top: 25px;
+  
+    width:125px;
+    height:196px;
+   
+
+    background: var(--menu-background);
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+    background: rgb(214, 161, 77);
+
+   
+}
+
+.ManualFishing{
+     position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+    width:249px;
+    height:251px;
+   
+
+    background: var(--menu-background);
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+    background: rgb(249, 225, 186);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+.ManualAlchemy{
+    position: absolute;
+    right:10;
+    left: 10;
+    bottom: 0;
+    height:300px;
+    width:300px;
+
+    background: var(--menu-background);
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+    background: rgb(219, 205, 185);
+
+    overflow-y: auto;
+}
+
+.Fogueira{
+   position: absolute;
+    left: auto; /* Set left to auto to remove any previous left alignment */
+    right:10;
+    bottom: 0;
+    height:384px;
+    width:210px;
+
+    background: var(--menu-background);
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+    background: rgb(219, 205, 185);
+
+    overflow-y: auto;
+}
+
+.Collection{
+    position: absolute;
+    padding-top: 2px; 
+    /* margin-bottom: 10px;  */
+    right:10;
+    left: 10;
+    bottom: 0;
+    height:120px;
+    width:384px;
+
+    background: var(--menu-background);
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+    background: rgb(219, 205, 185);
+
+   
+}
+.Collection2{
+    position: absolute;
+   
+ margin-top: -2px;
+    height: 120px;
+    background: var(--menu-background, rgb(219, 205, 185));
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+    overflow-x: auto; /* Enable horizontal scrolling */
+    overflow-y: hidden; /* Disable vertical scrolling */
+    white-space: nowrap; /* Prevents content from wrapping to a new line */
+    background: chocolate;
+   
+}
+.collectionEstante{
+    position: absolute;
+ 
+    /* margin-bottom: 10px;  */
+    right:10;
+    left: 10;
+    bottom: 0;
+    height:100px;
+    width:384px;
+
+
+
+    overflow-y: hidden;
+    overflow-x: auto;
+}
+.fishFramecenter{    
+    margin-top: 10px; 
+    margin-left: 25px;  
+    height:100px;
+    width:192px;
+    display: flex;
+    background: chocolate;
+ 
+}
+.alchemyFramecenter{    
+    margin-top: 10px; 
+    margin-left: 5px;  
+    height:100px;
+    width:240px;
+    display: flex;
+    background: chocolate;
+ 
+}
+.collectionFrame{    
+    /* margin-top: 10px; s */
+    /* margin-left: 10px;   */
+    height:100px;
+    width:100px;
+    display: flex;
+    background: chocolate;
+ 
+}
+.frameAlchemy{    
+    margin-top: 10px;
+    margin-left:70px;
+    height:100px;
+    width:100px;
+    
+    background: chocolate;
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+
+}
+.LeftShelf{    
+    /* margin-top: 10px; s */
+    /* margin-left: 10px;   */
+    height:118px;
+    width:197px;
+ 
+    background: rgb(122, 70, 32);
+    overflow-y: column;
+    overflow-y: hidden;
+    overflow-x: hidden;
+    display: inline-block; /* Ensure shelves are displayed side by side */
+
+}
+.lvlTab{    
+    margin-top: 10px; 
+    margin-left: 90px;  
+    height:25px;
+    width:65px;
+    display: flex;
+    background: chocolate;
+  justify-content: center;  /* centraliza verticalmente */
+  align-items: center;      /* centraliza horizontalmente */
+  text-align: center;       /* centraliza o texto */
+}
+
+.plusTab{    
+    margin-top: 30px; 
+    margin-left: 5px;
+    margin-right: -5px; 
+    height:40px;
+    width:40px;
+    display: flex;
+    background: chocolate;
+  justify-content: center;  /* centraliza verticalmente */
+  align-items: center;      /* centraliza horizontalmente */
+  text-align: center;       /* centraliza o texto */
+  font-size: 35px;
+}
+.collectionNames{    
+  position: absolute;  /* permite sobrepor */
+  bottom: 20px;
+  left: 10px;
+  margin-left: -10px;
+
+  height:25px;
+  width:80px;
+  display: flex;
+
+   background: rgba(210, 105, 30, 0.6); /* chocolate transparente */
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  z-index: 2; /* garante que fique acima */
+  pointer-events: none;
+}
+.collectionToms{    
+  position: absolute;  /* permite sobrepor */
+  bottom: 20px;
+  left: 10px;
+  margin-left: 10px;
+
+  height:40px;
+  width:40px;
+  display: flex;
+  
+font-size: 30px;
+   background: rgba(210, 105, 30, 0.6); /* chocolate transparente */
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  z-index: 2; /* garante que fique acima */
+  pointer-events: none;
+}
+.collectionList{    
+    margin-top: 10px; 
+    margin-left: 10px;  
+    height:25px;
+    width:175px;
+    display: flex;
+    background: chocolate;
+ 
+}
+.questList{    
+   
+    height:25px;
+    width:270px;
+    display: flex;
+    flex: 0 0 auto; /* usa o width exato, sem encolher ou crescer */
+    background: rgb(165, 84, 26);
+ 
+}
+
+.lvlList{    
+   width: 100%;
+    height:25px;
+    display: flex;
+    flex: 0 0 auto; /* usa o width exato, sem encolher ou crescer */
+    background: rgb(249, 225, 186);
+ 
+}
+.lvlList2{    
+   width: 100%;
+    height:25px;
+    display: flex;
+    flex: 0 0 auto; /* usa o width exato, sem encolher ou crescer */
+    background: rgb(89, 212, 89);
+ 
+}
+.lvlList1{    
+   width: 100%;
+    height:24px;
+    display: flex;
+    flex: 0 0 auto; /* usa o width exato, sem encolher ou crescer */
+   background: rgb(176, 117, 75);
+ 
+}
+.lvlIndex{    
+   width: 83px;
+    height:50px;
+    display: flex;
+    flex: 0 0 auto; /* usa o width exato, sem encolher ou crescer */
+    background: rgb(176, 117, 75);
+      font-size: 20px;
+      font-style: italic;
+       display: flex;
+  flex-direction: column;   /* um em cima do outro */
+  justify-content: center;  /* centraliza verticalmente */
+  align-items: center;      /* centraliza horizontalmente */
+  text-align: center;       /* centraliza o texto */
+}
+.lvlIndex1{    
+   width: 83px;
+    height:50px;
+    display: flex;
+    flex: 0 0 auto; /* usa o width exato, sem encolher ou crescer */
+    background: rgb(248, 177, 127);
+      font-size: 20px;
+      font-style: italic;
+       display: flex;
+  flex-direction: column;   /* um em cima do outro */
+  justify-content: center;  /* centraliza verticalmente */
+  align-items: center;      /* centraliza horizontalmente */
+  text-align: center;       /* centraliza o texto */
+}
+.questTest{    
+   
+    height:25px;
+    width:115px;
+    display: flex;
+    flex: 0 0 auto; /* usa o width exato, sem encolher ou crescer */
+    background: chocolate;  
+    /*  background: rgb(63, 189, 101); */
+ 
+}
+.questTest1{    
+   
+    height:25px;
+    width:115px;
+    display: flex;
+    flex: 0 0 auto; /* usa o width exato, sem encolher ou crescer */
+  background-color: rgba(255, 235, 59, 0.8); /* amarelo */
+}
+
+/* quando bool = true */
+.questTest1.active {
+  background-color: rgba(76, 175, 80, 0.8); /* verde */
+}
+.questWrapper{    
+   
+    
+    width: 385px;;
+    display: flex;
+    flex-direction: row;
+ 
+}
+.collectionName{    
+    margin-top: 0px; 
+    margin-left: 0px;  
+    height:25px;
+    width:384px;
+    display: flex;
+    background: var(--menu-background);
+  
+ 
+}
+.fishFrame{    
+      position: relative; /* ⭐ ESSENCIAL */
+    margin-top: 10px;  
+    margin-left: 10px;  
+    height:80px;
+    width:80px;
+
+    background: rgb(191, 140, 104);
+ 
+}
+.fishBox{
+    position: absolute;
+    right:10;
+    left: 10;
+    bottom: 0;
+    height:20px;
+    width:20px;
+    padding:4px;
+    background: var(--menu-background);
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+    background: rgb(123, 98, 59);
+
 
 }
 .InventoryPersonal{
@@ -21,6 +410,28 @@
     width:384px;
     padding:4px;
     background: var(--menu-background);
+
+        display: flex;
+    flex-wrap: wrap;        /* ⭐ ESSENCIAL */
+    overflow-y: auto;       /* scroll vertical */
+    overflow-x: hidden;     /* evita scroll horizontal */
+
+
+}
+.InventoryVenda{
+    position: absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:120px;
+    width:384px;
+    padding:4px;
+    background: rgb(176, 131, 89);
+
+        display: flex;
+    flex-wrap: wrap;        /* ⭐ ESSENCIAL */
+    overflow-y: auto;       /* scroll vertical */
+    overflow-x: hidden;     /* evita scroll horizontal */
 
 
 }
@@ -34,6 +445,10 @@
     padding:4px;
     background: var(--menu-background);
 
+    display: flex;
+    flex-wrap: wrap;        /* ⭐ ESSENCIAL */
+    overflow-y: auto;       /* scroll vertical */
+    overflow-x: hidden;     /* evita scroll horizontal */
 
 }
 .fishStore{
@@ -58,15 +473,74 @@
     padding: 4px;
     background: rgb(151, 96, 44);
 }
-.Bank {
+.LevelInfo {
+    position: absolute;
+    right: 0;
+    top: 215px; /* exatamente abaixo do Map */
+    height: 50px;
+    width: 215px;
+    background: rgb(181, 143, 107);
+    display: flex;
+    flex-direction: row;
+}
+.levelBox{
+  
+    height:25px;
+    width:72px;
+    padding:4px;
+    background: var(--menu-background);
+    border: 2px solid  rgb(107, 77, 50);
+      display: flex;
+    flex-direction: row;
+    align-items: center; /* centraliza verticalmente */
+}
+.levelWrapper{
+  display: flex;
+    flex-direction: column;
+}
+.ConsoleLogBank {
     position: absolute;
     left: auto; /* Set left to auto to remove any previous left alignment */
     right: 0;
+    top: 0;
+    height: 40px;
+    width: 300px;
+    padding: 5px;
+    background: rgb(151, 96, 44);
+
+      display: flex;
+   align-items: center; /* ← centraliza verticalmente */
+   justify-content: center;  /* horizontal */
+}
+.ConsoleLogInv {
+    position: absolute;
+    left: auto; /* Set left to auto to remove any previous left alignment */
+    left: 0;
+    top: 0;
+    height: 40px;
+    width: 300px;
+    padding: 5px;
+    background: var(--menu-background);
+
+      display: flex;
+   align-items: center; /* ← centraliza verticalmente */
+   justify-content: center;  /* horizontal */
+}
+.Bank {
+    position: absolute;
+    right: 0;
     bottom: 0;
+
     height: 120px;
     width: 300px;
     padding: 4px;
+
     background: rgb(151, 96, 44);
+
+    display: flex;
+    flex-wrap: wrap;        /* ⭐ ESSENCIAL */
+    overflow-y: auto;       /* scroll vertical */
+    overflow-x: hidden;     /* evita scroll horizontal */
 }
 
 .TextMessageMini{
@@ -141,6 +615,9 @@
     color: var(--menu-font-color);
 
 }
+
+
+
 .money{
   
     margin-top: 5px;
@@ -151,6 +628,28 @@
     background: var(--menu-background);
     border-top: 1px solid var(--menu-border-color);
     color: var(--menu-font-color);
+
+}
+
+.infris{
+ 
+    height:20px;
+    width:150px;
+    background: var(--menu-background);
+    border-top: 1px solid var(--menu-border-color);
+    color: var(--menu-font-color);
+
+}
+.infris333{
+ 
+   
+    height:20px;
+    width:150px;
+    background: rgb(151, 96, 44);
+    border-top: 1px solid var(--menu-border-color);
+
+   
+ 
 
 }
 .staminadiv{

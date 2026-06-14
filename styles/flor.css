@@ -1,13 +1,31 @@
 .Flor { 
     position: absolute;
-    left:0;
-    right:0;
-    bottom:0;
-    height:160px;
-    width:384px;
-    padding:4px;
-    background: var(--menu-background);
-    border-top: 1px solid var(--menu-border-color);
-    color: var(--menu-font-color);
+    left: auto; /* Set left to auto to remove any previous left alignment */
+    right: 0;
+    bottom: 0;
+    height: 235px;
+    width: 170px;
+    padding: 4px;
+       background: rgb(255, 206, 158);
+}
+.Map { 
+    position: absolute;
+    left: auto; /* Set left to auto to remove any previous left alignment */
+    right: 0;
+    top: 0;
+    height: 215px;
+    width: 215px;
+    padding: 5px;
+       background: rgb(255, 206, 158);
+}
+.butaoFlor { 
+    position: absolute;
+    left: auto; /* Set left to auto to remove any previous left alignment */
+    right: 0;
+    bottom: 0;
+    height: 170px;
+    width: 215px;
+    padding: 4px;
+       background: var(--menu-background);
 }
 

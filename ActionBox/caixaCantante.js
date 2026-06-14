@@ -3,6 +3,8 @@ class CaixaCantante{
         this.text = text;
         this.onComplete = onComplete;
         this.element = null;
+        this.blocksGameplay = true;
+        
     }
     createElement() {
         this.element = document.createElement("div");
@@ -16,24 +18,30 @@ class CaixaCantante{
         <button class ="plus"></button>
      </div>
      <div class="bottom">
-       <button class ="q drum">1</button>
-       <button class ="w drum">2</button>
-       <button class ="a drum">3</button>
-       <button class ="s drum">4</button>
-       <button class ="d drum">5</button>
-       <button class ="f drum">6</button>
-       <button class ="g drum">7</button>
-       <button class ="h drum">8</button>
-       <button class ="j drum">9</button>
-       <button class ="k drum">10</button>
-       <button class ="l drum">11</button>
+       <button class ="q drum" id="botao1">1</button>
+       <button class ="w drum" id="botao2">2</button>
+       <button class ="a drum" id="botao3">3</button>
+       <button class ="s drum" id="botao4">4</button>
+       <button class ="d drum" id="botao5">5</button>
+       <button class ="f drum" id="botao6">6</button>
+       <button class ="g drum" id="botao7">7</button>
+       <button class ="h drum" id="botao8">8</button>
+       <button class ="j drum" id="botao9">9</button>
+       <button class ="k drum" id="botao10">10</button>
+       <button class ="l drum" id="botao11">11</button>
      </div>
         `)
-       
         
-        this.actionListener = new KeyPressListener("Enter", () => {
-           this.actionListener.unbind();
-           this.done();
+       while (uiStack.length > 0) {
+        const ui = uiStack.pop();
+        if (ui && typeof ui.done === "function") {
+            ui.done();
+        }
+    }
+        
+        this.enterListener = new KeyPressListener("Enter", () => {
+         if (getTopUI() !== this) return;
+    this.done();
         })
         
         
@@ -69,6 +77,17 @@ class CaixaCantante{
         "/sounds/assetscaixa/29.wav",];
 
 
+         this.audioCache = {};
+
+notas.forEach(nota => {
+    const audio = new Audio(nota);
+    audio.preload = "auto";
+    audio.load();
+
+    this.audioCache[nota] = audio;
+});
+
+
         
 
         var tom = 
@@ -85,15 +104,33 @@ class CaixaCantante{
         "D",
         "D#",];
         let currentIndex = 0;
+        updateTom(currentIndex)
+        var currentTom = tom[currentIndex]
 
         function PlusTom() {
+         console.log(currentIndex)
          currentIndex = (currentIndex + 1) % tom.length;
          screen.innerHTML = tom[currentIndex];
+         console.log(currentIndex)
+         console.log(tom[currentIndex])
+         let novoTom = tom[currentIndex]
+          updateTom(currentIndex)
+          document.dispatchEvent(
+    new CustomEvent("tomChanged", { detail: Tom })
+  );
        }
        
        function LessTom() {
+         console.log(currentIndex)
          currentIndex = (currentIndex - 1 + tom.length) % tom.length;
          screen.innerHTML = tom[currentIndex];
+         console.log(currentIndex)
+          console.log(tom[currentIndex])
+          let novoTom = tom[currentIndex]
+          updateTom(currentIndex)
+          document.dispatchEvent(
+    new CustomEvent("tomChanged", { detail: Tom })
+  );
        }
        
        const less = this.element.querySelector('.less');
@@ -105,87 +142,168 @@ class CaixaCantante{
        
        //PlusTom();
        //LessTom();
+      const btn1 = this.element.querySelector("#botao1");
+      const btn2 = this.element.querySelector("#botao2");
+      const btn3 = this.element.querySelector("#botao3");
+      const btn4 = this.element.querySelector("#botao4");
+      const btn5 = this.element.querySelector("#botao5");
+      const btn6 = this.element.querySelector("#botao6");
+      const btn7 = this.element.querySelector("#botao7");
+      const btn8 = this.element.querySelector("#botao8");
+      const btn9 = this.element.querySelector("#botao9");
+      const btn10 = this.element.querySelector("#botao10");
+      const btn11 = this.element.querySelector("#botao11");
         
        
-        this.actionListener = new KeyPressListener("KeyA", () => {
-         const nota1 = new Audio(notas[currentIndex+0]); // Create a new Audio element with the sound file path
-         nota1.currentTime = 0;
-         nota1.play();
+        this.aListener = new KeyPressListener("KeyA", () => {
+         const nota1 = this.audioCache[notas[currentIndex+0]].cloneNode();
+       
+nota1.play();
             
          })
-         this.actionListener = new KeyPressListener("KeyS", () => {
-            const nota2 = new Audio(notas[currentIndex+2]); // Create a new Audio element with the sound file path
-            nota2.currentTime = 0;
-            nota2.play();
+          btn1.addEventListener("touchstart", () => {
+    const nota1 = this.audioCache[notas[currentIndex+0]].cloneNode();
+nota1.play();
+});
+         this.sListener = new KeyPressListener("KeyS", () => {
+           const nota2 = this.audioCache[notas[currentIndex+2]].cloneNode();
+nota2.play();
          })
-         this.actionListener = new KeyPressListener("KeyD", () => {
-            const nota3 = new Audio(notas[currentIndex+4]); // Create a new Audio element with the sound file path
-            nota3.currentTime = 0;
-            nota3.play();
+           btn2.addEventListener("touchstart", () => {
+   const nota2 = this.audioCache[notas[currentIndex+2]].cloneNode();
+nota2.play();
+});
+         this.dListener = new KeyPressListener("KeyD", () => {
+           const nota3 = this.audioCache[notas[currentIndex+4]].cloneNode();
+nota3.play();
          })
-         this.actionListener = new KeyPressListener("KeyF", () => {
-            const nota4 = new Audio(notas[currentIndex+5]); // Create a new Audio element with the sound file path
-            nota4.currentTime = 0;
-            nota4.play();
+          btn3.addEventListener("touchstart", () => {
+  const nota3 = this.audioCache[notas[currentIndex+4]].cloneNode();
+nota3.play();
+});
+         this.fListener = new KeyPressListener("KeyF", () => {
+            const nota4 = this.audioCache[notas[currentIndex+5]].cloneNode();
+nota4.play();
          })
-         this.actionListener = new KeyPressListener("KeyG", () => {
-            const nota5 = new Audio(notas[currentIndex+7]); // Create a new Audio element with the sound file path
-            nota5.currentTime = 0;
-            nota5.play();
+          btn4.addEventListener("touchstart", () => {
+   const nota4 = this.audioCache[notas[currentIndex+5]].cloneNode();
+nota4.play();
+});
+         this.gListener = new KeyPressListener("KeyG", () => {
+           const nota5 = this.audioCache[notas[currentIndex+7]].cloneNode();
+nota5.play();
          })
-         this.actionListener = new KeyPressListener("KeyH", () => {
-            const nota6 = new Audio(notas[currentIndex+9]); // Create a new Audio element with the sound file path
-            nota6.currentTime = 0;
-            nota6.play();
+          btn5.addEventListener("touchstart", () => {
+   const nota5 = this.audioCache[notas[currentIndex+7]].cloneNode();
+nota5.play();
+});
+         this.hListener = new KeyPressListener("KeyH", () => {
+           const nota6 = this.audioCache[notas[currentIndex+9]].cloneNode();
+nota6.play();
          })
-         this.actionListener = new KeyPressListener("KeyJ", () => {
-            const nota7 = new Audio(notas[currentIndex+10]); // Create a new Audio element with the sound file path
-            nota7.currentTime = 0;
-            nota7.play(); 
+          btn6.addEventListener("touchstart", () => {
+   const nota6 = this.audioCache[notas[currentIndex+9]].cloneNode();
+nota6.play();
+});
+         this.jListener = new KeyPressListener("KeyJ", () => {
+           const nota7 = this.audioCache[notas[currentIndex+10]].cloneNode();
+nota7.play();
          })
-         this.actionListener = new KeyPressListener("KeyK", () => {
-            const nota8 = new Audio(notas[currentIndex+12]); // Create a new Audio element with the sound file path
-            nota8.currentTime = 0;
-            nota8.play();  
+          btn7.addEventListener("touchstart", () => {
+  const nota7 = this.audioCache[notas[currentIndex+10]].cloneNode();
+nota7.play();
+});
+         this.kListener = new KeyPressListener("KeyK", () => {
+          const nota8 = this.audioCache[notas[currentIndex+12]].cloneNode();
+nota8.play();
          })
-         this.actionListener = new KeyPressListener("KeyL", () => {
-            const nota9 = new Audio(notas[currentIndex+14]); // Create a new Audio element with the sound file path
-            nota9.currentTime = 0;
-            nota9.play();  
+          btn8.addEventListener("touchstart", () => {
+   const nota8 = this.audioCache[notas[currentIndex+12]].cloneNode();
+nota8.play(); 
+});
+         this.lListener = new KeyPressListener("KeyL", () => {
+           const nota9 = this.audioCache[notas[currentIndex+14]].cloneNode();
+nota9.play();
          })
-         this.actionListener = new KeyPressListener("Semicolon", () => {
-            const nota10 = new Audio(notas[currentIndex+16]); // Create a new Audio element with the sound file path
-            nota10.currentTime = 0;
-            nota10.play(); 
+          btn9.addEventListener("touchstart", () => {
+  const nota9 = this.audioCache[notas[currentIndex+14]].cloneNode();
+nota9.play(); 
+});
+         this.scListener = new KeyPressListener("Semicolon", () => {
+            const nota10 = this.audioCache[notas[currentIndex+16]].cloneNode();
+nota10.play();
          })
-         this.actionListener = new KeyPressListener("Quote", () => {
-            const nota11 = new Audio(notas[currentIndex+17]); // Create a new Audio element with the sound file path
-            nota11.currentTime = 0;
-            nota11.play();  
+          btn10.addEventListener("touchstart", () => {
+  const nota10 = this.audioCache[notas[currentIndex+16]].cloneNode();
+nota10.play();
+});
+         this.quoListener = new KeyPressListener("Quote", () => {
+            const nota11 = this.audioCache[notas[currentIndex+17]].cloneNode();
+nota11.play();
             
          })
-         this.actionListener = new KeyPressListener("ArrowLeft", () => {
-          
+          btn11.addEventListener("touchstart", () => {
+   const nota11 = this.audioCache[notas[currentIndex+17]].cloneNode();
+nota11.play();
+});
+         this.dListener = new KeyPressListener("KeyO", () => {
+            const violaos = new Flores({
+            onComplete: () => resolve(),
+           // tom : Tom
+             tom : () =>Tom,
+            
+        });
+console.log(typeof violaos.tom);
+        violaos.init(document.querySelector(".game-container"));
          })
-         this.actionListener = new KeyPressListener("ArrowRight", () => {
-        
+         this.leftListener = new KeyPressListener("ArrowLeft", () => {
+          LessTom();
+         })
+         this.rightListener = new KeyPressListener("ArrowRight", () => {
+        PlusTom();
          })
          updateMusicxp(15)
          updateStamina(-15)
     }
-    done() {
-        this.element.remove();
-        this.onComplete();
+  done() {
+    // 🔒 evita rodar duas vezes
+    if (!this.element) return;
 
+    // 🔥 desbind dos listeners
+    if (this.enterListener) this.enterListener.unbind();
+    if (this.aListener) this.aListener.unbind();
+    if (this.sListener) this.sListener.unbind();
+    if (this.dListener) this.dListener.unbind();
+       if (this.fListener) this.fListener.unbind();
+          if (this.gListener) this.gListener.unbind();
+             if (this.hListener) this.hListener.unbind();
+                if (this.jListener) this.jListener.unbind();
+                   if (this.kListener) this.kListener.unbind();
+                      if (this.lListener) this.lListener.unbind();
+                         if (this.scListener) this.scListener.unbind();
+                            if (this.quoListener) this.quoListener.unbind();
+                             if (this.leftListener) this.leftListener.unbind();
+                              if (this.rightListener) this.rightListener.unbind();
+
+    // 🔥 remove do DOM
+    this.element.remove();
+    this.element = null;
+
+    // 🔥 remove ESTA instância da stack (não o topo)
+    removeUI(this);
+
+    if (this.onComplete) this.onComplete();
+
+   // console.log("STACK:", uiStack.map(ui => ui.constructor.name));
     
-
-    }
+}
  
 
     init(container) {
         this.createElement();
         container.appendChild(this.element)
+        pushUI(this);
        
     }
 }
-//rgb(67, 153, 80);
+//rgb(97, 218, 75);
